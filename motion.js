@@ -59,8 +59,8 @@
 
   // 栏目内容进入视野时轻轻浮现，同一栏目里依次错开
   if ('IntersectionObserver' in window && !reduced.matches) {
-    const groups = [...document.querySelectorAll('.section')].map(sec =>
-      [sec.querySelector('h2'), ...sec.querySelectorAll('.entry-list > li, .about-lead, .beliefs > li')]
+    const groups = [...document.querySelectorAll('.section:not(.stack-section)')].map(sec =>
+      [sec.querySelector('h2'), ...sec.querySelectorAll('.lab-cards > li, .about-lead, .term')]
     );
     groups.push([document.querySelector('.foot')]);
     const io = new IntersectionObserver(entries => {
@@ -79,11 +79,104 @@
     });
   }
 
-  const request = () => { if (!pending) { pending = true; requestAnimationFrame(() => { update(); heroFade(); }); } };
+
+  // ---------- 文章：滚动叠卡 ----------
+  const stackSec = document.querySelector('.stack-section');
+  const stack = stackSec && stackSec.querySelector('.stack');
+  const cards = stack ? [...stack.children] : [];
+  const stackLinks = stackSec ? [...stackSec.querySelectorAll('.stack-nav a')] : [];
+  const wide = matchMedia('(min-width: 821px)');
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  function stackMode() {
+    const on = wide.matches && !reduced.matches && cards.length > 1;
+    document.documentElement.classList.toggle('stacking', on);
+    if (!on) cards.forEach(c => c.style.removeProperty('--y'));
+    return on;
+  }
+  function stackSegment() {
+    const top = header.offsetHeight;
+    const total = stackSec.offsetHeight - (innerHeight - top);
+    const p = total > 0 ? Math.min(1, Math.max(0, (top - stackSec.getBoundingClientRect().top) / total)) : 0;
+    return { seg: p * (cards.length - 1), total, top };
+  }
+  function stackUpdate() {
+    if (!stackSec) return;
+    if (!document.documentElement.classList.contains('stacking')) return;
+    const { seg } = stackSegment();
+    const h = stack.offsetHeight;
+    const head = cards[0].querySelector('.card-head').offsetHeight + 40;
+    cards.forEach((c, i) => {
+      if (i === 0) return;
+      const t = ease(Math.min(1, Math.max(0, seg - (i - 1))));
+      c.style.setProperty('--y', ((1 - t) * (h + 24) + t * i * head).toFixed(1) + 'px');
+    });
+    const active = Math.min(cards.length - 1, Math.round(seg));
+    stackLinks.forEach((a, i) => a.classList.toggle('on', i === active));
+  }
+  stackLinks.forEach((a, i) => a.addEventListener('click', e => {
+    if (!document.documentElement.classList.contains('stacking')) return;
+    e.preventDefault();
+    const { total, top } = stackSegment();
+    const y = scrollY + stackSec.getBoundingClientRect().top - top + total * i / (cards.length - 1);
+    scrollTo({ top: y, behavior: 'smooth' });
+  }));
+  wide.addEventListener('change', () => { stackMode(); request(); });
+  stackMode();
+
+  // ---------- 生长带：茎的高度随滚动起伏 ----------
+  const stems = document.querySelector('.stems');
+  const stemEls = [];
+  if (stems) {
+    const base = [44, 58, 36, 66, 50, 72, 40, 62, 54, 80, 46, 68, 38, 74, 56, 84, 48, 64, 42, 70, 52, 78, 60, 86];
+    base.forEach(b => { const s = document.createElement('span'); s.style.setProperty('--h', b + '%'); stems.appendChild(s); stemEls.push(s); });
+  }
+  function stemsUpdate() {
+    if (!stems || reduced.matches) { stemEls.forEach(s => s.style.removeProperty('--m')); return; }
+    const r = stems.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const p = (innerHeight - r.top) / (innerHeight + r.height);
+    stemEls.forEach((s, i) => {
+      const m = Math.sin(p * Math.PI * 2 + i * .72) * 22 + Math.cos(p * Math.PI + i * .34) * 10;
+      s.style.setProperty('--m', m.toFixed(1) + 'px');
+    });
+  }
+
+  // ---------- 关于我：命令行逐字打出 ----------
+  const term = document.querySelector('.term');
+  if (term && 'IntersectionObserver' in window && !reduced.matches) {
+    const lines = [...term.querySelectorAll('.ln')];
+    const cmds = lines.map(l => l.classList.contains('out') ? null : l.lastChild.textContent);
+    lines.forEach((l, i) => { if (cmds[i] != null) l.lastChild.textContent = ''; });
+    document.documentElement.classList.add('typing');
+    const tio = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      tio.disconnect();
+      let i = 0;
+      const next = () => {
+        lines.forEach(l => l.classList.remove('caret'));
+        if (i >= lines.length) { lines[lines.length - 1].classList.add('caret'); return; }
+        const l = lines[i], cmd = cmds[i];
+        l.classList.add('shown', 'caret');
+        i++;
+        if (cmd == null) { setTimeout(next, 380); return; }
+        let k = 0;
+        const tick = () => {
+          l.lastChild.textContent = cmd.slice(0, ++k);
+          if (k < cmd.length) setTimeout(tick, 70); else setTimeout(next, 260);
+        };
+        setTimeout(tick, 300);
+      };
+      setTimeout(next, 500);
+    }, { threshold: .6 });
+    tio.observe(term);
+  }
+
+  const request = () => { if (!pending) { pending = true; requestAnimationFrame(() => { update(); heroFade(); stackUpdate(); stemsUpdate(); }); } };
   addEventListener('scroll', request, { passive: true });
   addEventListener('resize', request);
   reduced.addEventListener('change', () => {
     if (reduced.matches) document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+    stackMode();
     request();
   });
   addEventListener('hashchange', request);

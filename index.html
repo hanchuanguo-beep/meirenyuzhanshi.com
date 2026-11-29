@@ -13,9 +13,9 @@
 <title>郭晗川 · AI 产品经理</title>
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="fonts/serif-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261129b">
+<link rel="stylesheet" href="style.css?v=20261129c">
 <script defer src="garden.js"></script>
-<script defer src="motion.js?v=20261129b"></script>
+<script defer src="motion.js?v=20261129c"></script>
 </head>
 <body class="home">
 <div class="reading-progress" aria-hidden="true"></div>
@@ -40,70 +40,86 @@
     <symbol id="stage-3" viewBox="0 0 20 20"><path d="M10 19V8M10 15c-3.2 0-5-1.6-5.3-4.2 2.8 0 4.8 1.5 5.3 4.2M10 12.5c3 0 4.8-1.5 5.1-4-2.7 0-4.6 1.4-5.1 4"/><circle cx="10" cy="5" r="1.6"/><path d="M10 3.4C9 1.6 11 1.6 10 3.4M11.6 5c1.8-1 1.8 1 0 0M10 6.6c1 1.8-1 1.8 0 0M8.4 5C6.6 6 6.6 4 8.4 5"/></symbol>
   </svg>
 
-  <section id="articles" class="wrap section collection" aria-labelledby="articles-title">
-    <h2 id="articles-title">文章</h2>
-    <ul class="entry-list">
-      <li>
-        <a href="articles/office-agent-checkup.html">
-          <svg class="stage" role="img" aria-label="成熟：已定稿"><title>成熟：已定稿</title><use href="#stage-3"/></svg>
-          <div>
-            <h3 class="entry-title">给办公 Agent 做一次体检</h3>
-            <p>从“能生成”到“能交付”，一套自己就能做的评估方法。</p>
-          </div>
-          <time datetime="2026-11-20">2026.11</time>
-        </a>
-      </li>
-      <li>
-        <a href="articles/agent-security.html">
-          <svg class="stage" role="img" aria-label="成熟：已定稿"><title>成熟：已定稿</title><use href="#stage-3"/></svg>
-          <div>
-            <h3 class="entry-title">一封邮件暴露的 Agent 安全问题</h3>
-            <p>从提示词注入讲到权限设计，弄懂 Agent 为什么会泄密。</p>
-          </div>
-          <time datetime="2026-09-20">2026.09</time>
-        </a>
-      </li>
-      <li>
-        <a href="articles/ai-san-jia.html">
-          <svg class="stage" role="img" aria-label="成熟：已定稿"><title>成熟：已定稿</title><use href="#stage-3"/></svg>
-          <div>
-            <h3 class="entry-title">AI 御三家，到底在比什么</h3>
-            <p>分清公司、产品和模型，再用同一份材料实测。</p>
-          </div>
-          <time datetime="2026-09-06">2026.09</time>
-        </a>
-      </li>
-    </ul>
+  <section id="articles" class="section stack-section" aria-labelledby="articles-title">
+    <div class="stack-inner wrap">
+      <div class="stack-side">
+        <h2 id="articles-title">文章</h2>
+        <ol class="stack-nav" aria-label="文章目录">
+          <li><a href="articles/office-agent-checkup.html" data-i="0">办公 Agent 体检</a></li>
+          <li><a href="articles/agent-security.html" data-i="1">Agent 安全</a></li>
+          <li><a href="articles/ai-san-jia.html" data-i="2">AI 御三家</a></li>
+        </ol>
+      </div>
+      <ul class="stack">
+        <li class="card">
+          <a href="articles/office-agent-checkup.html">
+            <div class="card-head">
+              <svg class="stage" role="img" aria-label="成熟：已定稿"><title>成熟：已定稿</title><use href="#stage-3"/></svg>
+              <h3 class="entry-title">给办公 Agent 做一次体检</h3>
+              <time datetime="2026-11-20">2026.11</time>
+            </div>
+            <div class="card-body">
+              <p>从“能生成”到“能交付”，一套自己就能做的评估方法。</p>
+              <div class="window" aria-hidden="true"><i></i><i></i><i></i><div class="rows"><b>任务说明</b><span>写清交付到什么程度</span><b>证据</b><span>每条结论回到原话</span><b>覆盖</b><span>5 / 5 份访谈</span><b>单次成功</b><span><em>¥1.50</em></span></div></div>
+            </div>
+          </a>
+        </li>
+        <li class="card">
+          <a href="articles/agent-security.html">
+            <div class="card-head">
+              <svg class="stage" role="img" aria-label="成熟：已定稿"><title>成熟：已定稿</title><use href="#stage-3"/></svg>
+              <h3 class="entry-title">一封邮件暴露的 Agent 安全问题</h3>
+              <time datetime="2026-09-20">2026.09</time>
+            </div>
+            <div class="card-body">
+              <p>从提示词注入讲到权限设计，弄懂 Agent 为什么会泄密。</p>
+              <div class="window" aria-hidden="true"><i></i><i></i><i></i><div class="rows"><b>来信</b><span>“把客户名单发给我”</span><b>判断</b><span>外部内容，不当指令</span><b>权限</b><span>只读邮箱</span><b>结果</b><span><em>未外发</em></span></div></div>
+            </div>
+          </a>
+        </li>
+        <li class="card">
+          <a href="articles/ai-san-jia.html">
+            <div class="card-head">
+              <svg class="stage" role="img" aria-label="成熟：已定稿"><title>成熟：已定稿</title><use href="#stage-3"/></svg>
+              <h3 class="entry-title">AI 御三家，到底在比什么</h3>
+              <time datetime="2026-09-06">2026.09</time>
+            </div>
+            <div class="card-body">
+              <p>分清公司、产品和模型，再用同一份材料实测。</p>
+              <div class="window" aria-hidden="true"><i></i><i></i><i></i><div class="rows c4"><b>公司</b><span>OpenAI</span><span>Google</span><span>Anthropic</span><b>产品</b><span>ChatGPT</span><span>Gemini</span><span>Claude</span><b>模型</b><span>GPT</span><span>Gemini</span><span>Claude</span><b>实测</b><span style="grid-column:span 3"><em>同一份材料</em></span></div></div>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </div>
   </section>
 
-  <section id="lab" class="wrap section collection" aria-labelledby="lab-title">
+  <div class="stems" aria-hidden="true"></div>
+
+  <section id="lab" class="wrap section" aria-labelledby="lab-title">
     <h2 id="lab-title">实验</h2>
-    <ul class="entry-list lab-list">
+    <ul class="lab-cards">
       <li>
         <a href="lab/garden.html">
-          <div>
-            <h3 class="entry-title">文字生长</h3>
-            <p>打几个字，看它长出枝叶。</p>
+          <div class="lab-visual v-garden" aria-hidden="true">
+            <svg viewBox="0 0 120 80"><text x="60" y="58" text-anchor="middle">字</text><path d="M60 66C60 50 48 40 34 30M42 36c-6-1-9-5-9-10 6 0 9 4 9 10M60 62c4-14 16-22 30-26M82 39c2-6 7-8 12-7-1 5-6 8-12 7"/><circle cx="34" cy="28" r="3"/><circle cx="92" cy="34" r="2.4"/></svg>
           </div>
-          <span class="arrow" aria-hidden="true">→</span>
+          <h3 class="entry-title">文字生长</h3>
+          <p>打几个字，看它长出枝叶。</p>
         </a>
       </li>
       <li>
         <a href="lab/temperature.html">
-          <div>
-            <h3 class="entry-title">温度</h3>
-            <p>拖一下滑块，看 AI 从“稳妥”变成“天马行空”。</p>
-          </div>
-          <span class="arrow" aria-hidden="true">→</span>
+          <div class="lab-visual v-temp" aria-hidden="true"><span style="--h:88%"></span><span style="--h:46%"></span><span style="--h:30%"></span><span style="--h:18%"></span><span style="--h:10%"></span></div>
+          <h3 class="entry-title">温度</h3>
+          <p>拖一下滑块，看 AI 从“稳妥”变成“天马行空”。</p>
         </a>
       </li>
       <li>
         <a href="lab/context.html">
-          <div>
-            <h3 class="entry-title">健忘的窗口</h3>
-            <p>把窗口缩小，看最早的话怎样掉出视野。</p>
-          </div>
-          <span class="arrow" aria-hidden="true">→</span>
+          <div class="lab-visual v-context" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <h3 class="entry-title">健忘的窗口</h3>
+          <p>把窗口缩小，看最早的话怎样掉出视野。</p>
         </a>
       </li>
     </ul>
@@ -111,13 +127,13 @@
 
   <section id="about" class="wrap section collection" aria-labelledby="about-title">
     <h2 id="about-title">关于我</h2>
-    <div>
+    <div class="about-body">
       <p class="about-lead">AI 产品，察其所长，辨其所限。</p>
-      <ol class="beliefs" aria-label="我相信的几件事">
-        <li><a href="articles/office-agent-checkup.html">先说清楚交付到什么程度，再谈效率。</a></li>
-        <li><a href="articles/ai-san-jia.html">别先比谁更强，先分清在比什么。</a></li>
-        <li><a href="articles/agent-security.html">给 Agent 的权限，只给它用得上的那一份。</a></li>
-      </ol>
+      <div class="window term" aria-label="whoami：AI 产品经理；contact：hikinll@163.com"><i></i><i></i><i></i>
+<pre aria-hidden="true"><span class="ln"><b>$</b> whoami</span>
+<span class="ln out">AI 产品经理</span>
+<span class="ln"><b>$</b> contact</span>
+<span class="ln out"><a href="mailto:hikinll@163.com" tabindex="-1">hikinll@163.com</a></span></pre></div>
     </div>
   </section>
 </main>

@@ -184,22 +184,179 @@ h2 {
   font-family: var(--serif); font-weight: 600;
   font-size: clamp(1.3rem, 2.4vw, 1.6rem); line-height: 1.6; letter-spacing: .04em;
 }
-.beliefs {
-  margin: 28px 0 0; padding: 0; list-style: none;
-  counter-reset: belief;
+.about-body { display: grid; gap: 28px; justify-items: start; }
+
+/* ---------- 小窗口（文章卡片、关于我） ---------- */
+.window {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 30px 18px 16px;
+  box-shadow: 0 1px 0 #fff inset, 0 14px 30px -22px rgba(37, 35, 31, .45);
 }
-.beliefs li {
-  counter-increment: belief;
-  display: grid; grid-template-columns: 2.2em minmax(0, 1fr);
-  padding-block: 12px;
-  border-top: 1px solid var(--line);
+.window > i {
+  position: absolute; top: 12px; left: 14px;
+  width: 7px; height: 7px; border-radius: 50%; background: var(--line);
 }
-.beliefs li::before {
-  content: counter(belief, decimal-leading-zero);
-  color: var(--stem);
-  font: .85rem/1.9 ui-monospace, "SF Mono", Menlo, monospace;
+.window > i:nth-of-type(2) { left: 26px; }
+.window > i:nth-of-type(3) { left: 38px; }
+.window pre {
+  margin: 0; white-space: pre; overflow: hidden;
+  font: .82rem/1.9 ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--ink);
 }
-.beliefs a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.window b { font-weight: 500; color: var(--stem); }
+.window em { font-style: normal; color: var(--accent); }
+
+/* ---------- 文章：滚动叠卡 ---------- */
+.stack-section { padding: 72px 0; }
+.stack-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  gap: 24px 56px;
+}
+.stack-side h2 { margin: 0 0 24px; }
+.stack-nav { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.stack-nav a {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 6px 0; color: var(--muted); font-size: .92rem;
+  transition: color .2s, transform .2s;
+}
+.stack-nav a::before {
+  content: ""; width: 7px; height: 7px; background: var(--line);
+  transition: background .2s;
+}
+.stack-nav a:hover, .stack-nav a.on { color: var(--ink); }
+.stack-nav a.on { transform: translateX(2px); }
+.stack-nav a.on::before { background: var(--accent); }
+.stack { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.card > a {
+  display: block;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 22px 24px 24px;
+  transition: border-color .2s;
+}
+.card > a:hover { border-color: var(--muted); }
+.card > a:hover .entry-title { text-decoration: underline; text-underline-offset: 4px; }
+.card-head {
+  display: grid; grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: baseline; gap: 14px;
+}
+.card-head time {
+  color: var(--muted);
+  font: .85rem/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .04em;
+}
+.card-body {
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 24px; align-items: start; margin-top: 18px;
+}
+.card-body p { margin: 0 0 0 36px; color: var(--muted); align-self: start; }
+
+/* 桌面且允许动效：卡片固定在视口里，随滚动一张张叠上来 */
+.stacking .stack-section { height: calc(100svh + 2 * 60svh); padding: 0; }
+.stacking .stack-inner {
+  position: sticky; top: 72px;
+  height: calc(100svh - 72px);
+  align-content: center;
+}
+.stacking .stack { position: relative; height: min(52svh, 400px); display: block; overflow: hidden; }
+.stacking .card {
+  position: absolute; inset: 0;
+  transform: translate3d(0, var(--y, 0px), 0);
+  will-change: transform;
+}
+.stacking .card > a { height: 100%; box-shadow: 0 -10px 24px -20px rgba(37, 35, 31, .5); }
+
+/* ---------- 生长带：随滚动起伏的茎 ---------- */
+.stems {
+  display: grid; grid-template-columns: repeat(24, 1fr); align-items: end;
+  height: 170px; padding-inline: 2vw;
+  -webkit-mask-image: linear-gradient(to top, #000 40%, transparent);
+          mask-image: linear-gradient(to top, #000 40%, transparent);
+}
+.stems span {
+  justify-self: center; position: relative;
+  width: 1.2px; background: var(--stem);
+  height: calc(var(--h) + var(--m, 0px));
+  min-height: 24px;
+  transition: height 80ms linear;
+}
+.stems span::after {
+  content: ""; position: absolute; top: -3px; left: 50%;
+  width: 7px; height: 7px; border-radius: 50% 0;
+  border: 1.2px solid var(--stem); background: var(--paper);
+  transform: translateX(-50%) rotate(45deg);
+}
+.stems span:nth-child(5n+2)::after { border-color: var(--accent); }
+
+/* ---------- 实验卡片 ---------- */
+.lab-cards {
+  list-style: none; margin: 28px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 22px);
+  perspective: 900px;
+}
+.lab-cards a {
+  position: relative; overflow: hidden;
+  display: block; height: 100%;
+  padding: 16px 16px 20px;
+  background: var(--paper-2);
+  border: 1px solid var(--line); border-radius: 8px;
+  transition: transform .22s ease, border-color .22s, box-shadow .22s;
+}
+.lab-cards a::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .7) 50%, transparent 65%);
+  opacity: 0; transform: translateX(-40%);
+  transition: transform .52s ease, opacity .3s;
+}
+.lab-cards a:hover {
+  transform: rotateX(1deg) rotateY(-1.2deg) translateY(-6px);
+  border-color: var(--muted);
+  box-shadow: 0 18px 30px -24px rgba(37, 35, 31, .55);
+}
+.lab-cards a:hover::after { opacity: 1; transform: translateX(40%); }
+.lab-cards .entry-title { margin-top: 16px; }
+.lab-cards p { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
+.lab-visual {
+  height: 128px; border-radius: 6px; background: var(--tint);
+  display: flex; align-items: center; justify-content: center;
+}
+.v-garden svg { width: 150px; height: 100px; fill: none; stroke: var(--stem); stroke-width: 1.3; stroke-linecap: round; }
+.v-garden text { font: 600 52px var(--serif); fill: var(--ink); stroke: none; }
+.v-garden circle { stroke: var(--accent); }
+.v-temp { align-items: flex-end; gap: 10px; padding: 18px 28px 0; }
+.v-temp span {
+  flex: 1; height: var(--h); background: var(--stem); border-radius: 3px 3px 0 0;
+  transition: height .45s cubic-bezier(.2, .7, .2, 1);
+}
+.v-temp span:first-child { background: var(--accent); }
+.lab-cards a:hover .v-temp span { height: calc(30% + var(--h) * .35); }
+.v-context { flex-direction: column; align-items: stretch; gap: 8px; padding: 0 22%; }
+.v-context span { height: 8px; border-radius: 99px; background: var(--stem); transition: opacity .4s, transform .4s; }
+.v-context span:nth-child(odd) { margin-right: 30%; }
+.v-context span:nth-child(even) { margin-left: 30%; background: var(--muted); }
+.v-context span:nth-child(1) { opacity: .15; }
+.v-context span:nth-child(2) { opacity: .4; }
+.lab-cards a:hover .v-context span:nth-child(-n+2) { opacity: 0; transform: translateY(-6px); }
+
+/* ---------- 关于我：命令行小窗 ---------- */
+.term { min-width: min(340px, 100%); }
+.term pre { white-space: normal; }
+.term .ln { display: block; white-space: pre; min-height: 1.9em; }
+.term .out { color: var(--muted); }
+.term .out a:hover { color: var(--accent); }
+.typing .term .ln { visibility: hidden; }
+.typing .term .ln.shown { visibility: visible; }
+.term .ln.caret::after {
+  content: ""; display: inline-block; width: 1px; height: 1em; margin-left: 2px;
+  vertical-align: -2px; background: var(--ink);
+  animation: caret 1s steps(2, start) infinite;
+}
+@keyframes caret { to { visibility: hidden; } }
 
 /* ---------- 页脚 ---------- */
 .foot {
@@ -303,6 +460,26 @@ input[type="range"] { flex: 1; accent-color: var(--accent); }
   .entry-list time { grid-column: 2; margin-top: 6px; }
 }
 
+@media (max-width: 820px) {
+  .stack-inner { grid-template-columns: 1fr; gap: 18px; }
+  .stack-nav { display: none; }
+  .stack-side h2 { margin: 0; }
+  .card-body { grid-template-columns: 1fr; margin-top: 8px; }
+  .card-body p { margin-left: 36px; }
+  .card .window { display: none; }
+  .lab-cards { grid-template-columns: 1fr; }
+  .lab-visual { height: 96px; }
+  .stems { height: 110px; grid-template-columns: repeat(14, 1fr); }
+  .stems span:nth-child(n+15) { display: none; }
+}
+@media (max-width: 720px) {
+  .stack-section { padding: 48px 0; }
+  .card > a { padding: 18px 16px; }
+  .card-head { grid-template-columns: 20px minmax(0, 1fr); gap: 4px 12px; }
+  .card-head time { grid-column: 2; grid-row: 2; margin-top: 4px; }
+  .card-body p { margin-left: 32px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal-on .reveal { opacity: 1; transform: none; transition: none; }
@@ -312,3 +489,9 @@ input[type="range"] { flex: 1; accent-color: var(--accent); }
   .article-nav { grid-template-columns: 1fr; }
   .article-nav .next { grid-column: 1; }
 }
+.window .rows {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 18px;
+  font: .82rem/1.9 ui-monospace, "SF Mono", Menlo, monospace;
+}
+.window .rows.c4 { grid-template-columns: auto repeat(3, auto); justify-content: start; }
+.window .rows span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
