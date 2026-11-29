@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="description" content="打几个字，看藤蔓、叶子和小花从笔画里长出来。空格收尾，退格枯萎，回车清空。">
+<meta name="theme-color" content="#f4efe4">
+<title>文字生长 · 郭晗川的实验</title>
+<link rel="stylesheet" href="../style.css?v=20261129b">
+<style>
+  html, body { height: 100%; overflow: hidden; }
+  .lab-app {
+    position: fixed; left: 0; right: 0;
+    top: var(--vv-top, 0px); height: var(--vv-h, 100%);
+    user-select: none; -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lab-app .garden { cursor: text; touch-action: none; }
+  .lab-bar {
+    position: absolute; left: 0; right: 0;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px 24px;
+    flex-wrap: wrap;
+    padding: 0 max(26px, env(safe-area-inset-right)) 0 max(26px, env(safe-area-inset-left));
+    font-size: .88rem; color: var(--muted);
+    pointer-events: none;
+  }
+  .lab-bar a, .lab-bar button { pointer-events: auto; }
+  .lab-top { top: max(20px, env(safe-area-inset-top)); }
+  .lab-bottom { bottom: max(24px, env(safe-area-inset-bottom)); }
+  .lab-title { font-family: var(--serif); font-size: 1.05rem; color: var(--ink); }
+  .lab-hints { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; }
+  .lab-back:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  .lab-input {
+    position: absolute; left: 0; top: 0; width: 1px; height: 1px;
+    opacity: 0; font-size: 16px; caret-color: transparent;
+    border: 0; padding: 0; pointer-events: none;
+  }
+  .touch-only { display: none; }
+  @media (pointer: coarse) { .touch-only { display: inline; } .mouse-only { display: none; } }
+  @media (max-width: 600px) {
+    .lab-bar { padding-inline: 16px; font-size: .8rem; }
+    .lab-hints { gap: 4px 14px; }
+  }
+  @media (max-height: 460px) { .lab-hints { display: none; } }
+</style>
+</head>
+<body>
+<div class="lab-app">
+  <canvas class="garden" aria-hidden="true"></canvas>
+  <input class="lab-input" type="text" aria-label="输入文字，让它长出植物" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false">
+  <div class="lab-bar lab-top">
+    <a class="lab-back" href="../index.html#lab">← 回到首页</a>
+    <h1 class="lab-title" style="margin:0;font-size:1.05rem;font-weight:600">文字生长</h1>
+  </div>
+  <div class="lab-bar lab-bottom">
+    <ul class="lab-hints">
+      <li><span class="mouse-only">直接打字</span><span class="touch-only">点一下开始打字</span></li>
+      <li>空格 / 标点：收尾开花</li>
+      <li>退格：枯萎</li>
+      <li>回车：清空</li>
+    </ul>
+    <span>鼠标靠近，枝条会跟着你</span>
+  </div>
+</div>
+<script src="../garden.js"></script>
+<script>
+(function () {
+  'use strict';
+  const app = document.querySelector('.lab-app');
+  const canvas = app.querySelector('.garden');
+  const input = app.querySelector('.lab-input');
+  const g = TextGarden.create(canvas, { sizeFrac: 0.26, centerY: 0.52, maxWidth: 0.8 });
+  g.o.plant = false;
+
+  const ZW = '​';
+  let composing = false;
+  const reset = () => { input.value = ZW; try { input.setSelectionRange(1, 1); } catch (e) {} };
+  reset();
+
+  function sync() {
+    const v = input.value;
+    if (!v.includes(ZW)) {
+      g.wither();
+    } else {
+      for (const ch of v.replace(ZW, '')) g.add(ch === '\n' ? '\n' : ch);
+    }
+    reset();
+  }
+
+  input.addEventListener('compositionstart', () => { composing = true; });
+  input.addEventListener('compositionend', () => { composing = false; sync(); });
+  input.addEventListener('input', () => { if (!composing) sync(); });
+  input.addEventListener('keydown', e => {
+    if (e.isComposing || composing) return;
+    if (e.key === 'Enter') { e.preventDefault(); g.clear(); }
+  });
+
+  const focus = () => input.focus({ preventScroll: true });
+  app.addEventListener('pointerdown', e => {
+    if (e.target.closest('a')) return;
+    setTimeout(focus, 0);
+  });
+  if (!matchMedia('(pointer: coarse)').matches) setTimeout(focus, 50);
+
+  // 手机键盘弹出时，画面跟随可见区域
+  const vv = window.visualViewport;
+  if (vv) {
+    const fit = () => {
+      document.documentElement.style.setProperty('--vv-top', vv.offsetTop + 'px');
+      document.documentElement.style.setProperty('--vv-h', vv.height + 'px');
+    };
+    vv.addEventListener('resize', fit);
+    vv.addEventListener('scroll', fit);
+    fit();
+  }
+})();
+</script>
+</body>
+</html>

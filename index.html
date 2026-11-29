@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="郭晗川，AI 产品经理。这里有关于 AI 产品的文章，和几个可以动手玩的小实验。">
+<meta name="theme-color" content="#f4efe4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="郭晗川 · AI 产品经理">
+<meta property="og:description" content="AI 产品，察其所长，辨其所限。">
+<meta property="og:url" content="https://meirenyuzhanshi.com/">
+<meta property="og:image" content="https://meirenyuzhanshi.com/articles/office-agent-checkup/cover.jpg">
+<title>郭晗川 · AI 产品经理</title>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="fonts/serif-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261129b">
+<script defer src="garden.js"></script>
+<script defer src="motion.js?v=20261129b"></script>
+</head>
+<body class="home">
+<div class="reading-progress" aria-hidden="true"></div>
+<a class="skip" href="#articles">跳到正文</a>
+<header class="wrap top">
+  <a class="brand" href="#top">郭晗川</a>
+  <nav aria-label="主导航">
+    <a href="#articles">文章</a><a href="#lab">实验</a><a href="#about">关于</a>
+  </nav>
+</header>
+<main id="top">
+  <section class="hero" aria-labelledby="title">
+    <canvas class="garden" aria-hidden="true"></canvas>
+    <h1 id="title">你好，我是郭晗川</h1>
+    <p class="wrap hero-line">AI 产品经理<span class="hero-now"><span class="sep"> · </span>最近在研究 Agent 的评测与安全</span></p>
+  </section>
+
+  <!-- 文章生长阶段图标：1 萌芽（想法）2 生长（在改）3 成熟（定稿） -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="stage-1" viewBox="0 0 20 20"><path d="M10 18V10M10 12C10 8 7 6.5 4 7c0 3 2.5 5 6 5M10 10c0-3.2 2.4-5 5.5-4.6C15.6 8.4 13.4 10 10 10"/></symbol>
+    <symbol id="stage-2" viewBox="0 0 20 20"><path d="M10 19V4M10 14c-3.5 0-5.5-1.8-5.8-4.6 3 0 5.3 1.6 5.8 4.6M10 10c3.2 0 5.2-1.7 5.6-4.4-2.9 0-5 1.4-5.6 4.4M10 4c-.8-1.2-.8-2.2 0-3 .8.8.8 1.8 0 3"/></symbol>
+    <symbol id="stage-3" viewBox="0 0 20 20"><path d="M10 19V8M10 15c-3.2 0-5-1.6-5.3-4.2 2.8 0 4.8 1.5 5.3 4.2M10 12.5c3 0 4.8-1.5 5.1-4-2.7 0-4.6 1.4-5.1 4"/><circle cx="10" cy="5" r="1.6"/><path d="M10 3.4C9 1.6 11 1.6 10 3.4M11.6 5c1.8-1 1.8 1 0 0M10 6.6c1 1.8-1 1.8 0 0M8.4 5C6.6 6 6.6 4 8.4 5"/></symbol>
+  </svg>
+
+  <section id="articles" class="wrap section collection" aria-labelledby="articles-title">
+    <h2 id="articles-title">文章</h2>
+    <ul class="entry-list">
+      <li>
+        <a href="articles/office-agent-checkup.html">
+          <svg class="stage" role="img" aria-label="成熟：已定稿"><title>成熟：已定稿</title><use href="#stage-3"/></svg>
+          <div>
+            <h3 class="entry-title">给办公 Agent 做一次体检</h3>
+            <p>从“能生成”到“能交付”，一套自己就能做的评估方法。</p>
+          </div>
+          <time datetime="2026-11-20">2026.11</time>
+        </a>
+      </li>
+      <li>
+        <a href="articles/agent-security.html">
+          <svg class="stage" role="img" aria-label="成熟：已定稿"><title>成熟：已定稿</title><use href="#stage-3"/></svg>
+          <div>
+            <h3 class="entry-title">一封邮件暴露的 Agent 安全问题</h3>
+            <p>从提示词注入讲到权限设计，弄懂 Agent 为什么会泄密。</p>
+          </div>
+          <time datetime="2026-09-20">2026.09</time>
+        </a>
+      </li>
+      <li>
+        <a href="articles/ai-san-jia.html">
+          <svg class="stage" role="img" aria-label="成熟：已定稿"><title>成熟：已定稿</title><use href="#stage-3"/></svg>
+          <div>
+            <h3 class="entry-title">AI 御三家，到底在比什么</h3>
+            <p>分清公司、产品和模型，再用同一份材料实测。</p>
+          </div>
+          <time datetime="2026-09-06">2026.09</time>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section id="lab" class="wrap section collection" aria-labelledby="lab-title">
+    <h2 id="lab-title">实验</h2>
+    <ul class="entry-list lab-list">
+      <li>
+        <a href="lab/garden.html">
+          <div>
+            <h3 class="entry-title">文字生长</h3>
+            <p>打几个字，看它长出枝叶。</p>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a href="lab/temperature.html">
+          <div>
+            <h3 class="entry-title">温度</h3>
+            <p>拖一下滑块，看 AI 从“稳妥”变成“天马行空”。</p>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a href="lab/context.html">
+          <div>
+            <h3 class="entry-title">健忘的窗口</h3>
+            <p>把窗口缩小，看最早的话怎样掉出视野。</p>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section id="about" class="wrap section collection" aria-labelledby="about-title">
+    <h2 id="about-title">关于我</h2>
+    <div>
+      <p class="about-lead">AI 产品，察其所长，辨其所限。</p>
+      <ol class="beliefs" aria-label="我相信的几件事">
+        <li><a href="articles/office-agent-checkup.html">先说清楚交付到什么程度，再谈效率。</a></li>
+        <li><a href="articles/ai-san-jia.html">别先比谁更强，先分清在比什么。</a></li>
+        <li><a href="articles/agent-security.html">给 Agent 的权限，只给它用得上的那一份。</a></li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer class="wrap foot">
+  <a href="mailto:hikinll@163.com">hikinll@163.com</a>
+  <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">湘ICP备2026055700号</a>
+  <a href="#top">返回顶部 ↑</a>
+</footer>
+</body>
+</html>

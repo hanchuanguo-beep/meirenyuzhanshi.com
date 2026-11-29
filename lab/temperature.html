@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="同一句开头，模型每次都从一张概率表里抽下一个词。拖动温度，看这张表怎样变陡或变平。">
+<meta name="theme-color" content="#f4efe4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="温度 · 郭晗川的实验">
+<meta property="og:description" content="拖动温度，看 AI 从概率表里抽词的方式怎样改变。">
+<meta property="og:url" content="https://meirenyuzhanshi.com/lab/temperature.html">
+<title>温度 · 郭晗川的实验</title>
+<link rel="preload" href="../fonts/serif-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=20261129b">
+<style>
+  .t-prompt {
+    font-family: var(--serif); font-weight: 600;
+    font-size: clamp(1.35rem, 3.6vw, 1.9rem); line-height: 1.6; margin: 0;
+  }
+  .t-blank {
+    display: inline-block; min-width: 4em; padding: 0 .2em;
+    border-bottom: 2px solid var(--accent); color: var(--accent); text-align: center;
+  }
+  .t-blank.pop { animation: pop .5s cubic-bezier(.2, .7, .2, 1); }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .t-mood { color: var(--muted); min-height: 1.6em; margin: 0 0 18px; }
+  .t-bars { list-style: none; margin: 0; padding: 0; }
+  .t-bars li {
+    display: grid; grid-template-columns: 6.5em minmax(0, 1fr) 3.6em 2.6em;
+    align-items: center; gap: 12px; padding: 7px 0;
+    border-top: 1px dashed var(--line);
+  }
+  .t-word { white-space: nowrap; }
+  .t-track { height: 10px; background: var(--tint); border-radius: 99px; overflow: hidden; }
+  .t-fill {
+    display: block; height: 100%; background: var(--stem); border-radius: 99px;
+    transform-origin: left; transition: transform .45s cubic-bezier(.2, .7, .2, 1);
+  }
+  .t-bars li.hit .t-fill { background: var(--accent); }
+  .t-bars li.hit .t-word { color: var(--accent); }
+  .t-pct, .t-count { font: .85rem/1 ui-monospace, "SF Mono", Menlo, monospace; text-align: right; color: var(--muted); }
+  .t-count { color: var(--accent); }
+  @media (max-width: 520px) {
+    .t-bars li { grid-template-columns: 5.6em minmax(0, 1fr) 3.2em 2em; gap: 8px; font-size: .92rem; }
+  }
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="../index.html#lab">← 回到首页</a>
+</header>
+<main class="wrap">
+  <div class="lab-page">
+    <h1>温度</h1>
+    <p class="lab-intro">同一句开头，模型每次都从一张概率表里抽下一个词。温度决定这张表是陡还是平。</p>
+
+    <p class="t-prompt">下班路上，我突然很想<span class="t-blank" aria-live="polite">　</span>。</p>
+
+    <div class="lab-controls">
+      <label>温度 <input id="temp" type="range" min="0.1" max="2" step="0.05" value="0.8" aria-describedby="mood"> <output id="tempOut" for="temp">0.80</output></label>
+      <button class="btn" id="once" type="button">抽一次</button>
+      <button class="btn quiet" id="many" type="button">连抽 30 次</button>
+    </div>
+    <p class="t-mood" id="mood"></p>
+
+    <ul class="t-bars" id="bars"></ul>
+
+    <p class="lab-note">表里的概率是示意数据，不来自真实模型；温度的算法是真实的：先把每个词的分数除以温度，再换算成概率。低温更偏向高概率候选，高温让候选更分散；不代表答案一定更准确或更有创意。</p>
+  </div>
+</main>
+<footer class="wrap foot">
+  <a href="mailto:hikinll@163.com">hikinll@163.com</a>
+  <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">湘ICP备2026055700号</a>
+</footer>
+<script>
+(function () {
+  'use strict';
+  // 示意分数（logits），不是真实模型输出
+  const words = [
+    ['回家', 3.2], ['吃火锅', 2.6], ['睡一觉', 2.3], ['喝杯奶茶', 1.9], ['去海边', 1.0],
+    ['辞职', 0.6], ['学吉他', 0.3], ['养一只猫', 0.1], ['给月亮写信', -0.8], ['变成一棵树', -1.5]
+  ];
+  const temp = document.getElementById('temp');
+  const out = document.getElementById('tempOut');
+  const mood = document.getElementById('mood');
+  const bars = document.getElementById('bars');
+  const blank = document.querySelector('.t-blank');
+  const counts = words.map(() => 0);
+
+  bars.innerHTML = words.map(([w]) =>
+    `<li><span class="t-word">${w}</span><span class="t-track"><span class="t-fill"></span></span><span class="t-pct"></span><span class="t-count"></span></li>`
+  ).join('');
+  const rows = [...bars.children];
+
+  let probs = [];
+  function softmax(t) {
+    const s = words.map(([, l]) => l / t);
+    const m = Math.max(...s);
+    const e = s.map(x => Math.exp(x - m));
+    const sum = e.reduce((a, b) => a + b, 0);
+    return e.map(x => x / sum);
+  }
+  function render() {
+    const t = parseFloat(temp.value);
+    out.textContent = t.toFixed(2);
+    probs = softmax(t);
+    rows.forEach((r, i) => {
+      r.querySelector('.t-fill').style.transform = `scaleX(${probs[i]})`;
+      const p = probs[i] * 100;
+      r.querySelector('.t-pct').textContent = (p < 0.1 ? '<0.1' : p < 10 ? p.toFixed(1) : p.toFixed(0)) + '%';
+    });
+    mood.textContent = t < 0.4 ? '几乎每次都选同一个：稳定，但有点无聊。'
+      : t <= 1.2 ? '常见的答案为主，偶尔冒出一个意外。'
+      : '冷门的词被抬了上来，开始天马行空。';
+    clearCounts();
+  }
+  function clearCounts() {
+    counts.fill(0);
+    rows.forEach(r => { r.querySelector('.t-count').textContent = ''; r.classList.remove('hit'); });
+  }
+  function sample() {
+    let r = Math.random(), i = 0;
+    for (; i < probs.length - 1; i++) { r -= probs[i]; if (r <= 0) break; }
+    return i;
+  }
+  function show(i) {
+    rows.forEach((r, j) => r.classList.toggle('hit', j === i));
+    blank.textContent = words[i][0];
+    blank.classList.remove('pop'); void blank.offsetWidth; blank.classList.add('pop');
+  }
+  document.getElementById('once').addEventListener('click', () => {
+    clearCounts(); show(sample());
+  });
+  document.getElementById('many').addEventListener('click', () => {
+    clearCounts();
+    let last = 0;
+    for (let k = 0; k < 30; k++) { last = sample(); counts[last]++; }
+    rows.forEach((r, i) => { r.querySelector('.t-count').textContent = counts[i] ? '×' + counts[i] : ''; });
+    show(last);
+  });
+  temp.addEventListener('input', render);
+  render();
+})();
+</script>
+</body>
+</html>

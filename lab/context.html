@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="模拟只保留最近对话的产品：缩小窗口、多聊几句，看最早的信息怎样被移出。">
+<meta name="theme-color" content="#f4efe4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="健忘的窗口 · 郭晗川的实验">
+<meta property="og:description" content="缩小上下文窗口，看 AI 怎样忘掉你最早说的话。">
+<meta property="og:url" content="https://meirenyuzhanshi.com/lab/context.html">
+<title>健忘的窗口 · 郭晗川的实验</title>
+<link rel="preload" href="../fonts/serif-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=20261129b">
+<style>
+  .c-chat { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .c-chat li {
+    max-width: 82%; padding: 10px 14px; border-radius: 14px;
+    background: var(--paper-2); border: 1px solid var(--line);
+    transition: opacity .45s, filter .45s, border-color .3s;
+  }
+  .c-chat li.me { justify-self: end; background: var(--tint); border-color: transparent; }
+  .c-chat li.key { border-color: var(--stem); }
+  .c-chat li.out { opacity: .28; filter: blur(.6px); }
+  .c-chat li.new { animation: rise .5s cubic-bezier(.2, .7, .2, 1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .c-edge {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--accent); font-size: .8rem; list-style: none;
+    max-width: none !important; padding: 0 !important; border: 0 !important; background: none !important;
+  }
+  .c-edge::before, .c-edge::after { content: ""; flex: 1; border-top: 1px dashed var(--accent); }
+  .c-answer {
+    margin-top: 18px; padding: 16px 18px; border-radius: 14px;
+    border: 1px solid var(--line); background: var(--paper-2);
+  }
+  .c-answer.forgot { border-color: var(--accent); }
+  .c-answer p { margin: 0; }
+  .c-flag { margin-top: 8px !important; font-size: .85rem; color: var(--stem); }
+  .c-answer.forgot .c-flag { color: var(--accent); }
+  .c-meter { font: .85rem/1.4 ui-monospace, "SF Mono", Menlo, monospace; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="../index.html#lab">← 回到首页</a>
+</header>
+<main class="wrap">
+  <div class="lab-page">
+    <h1>健忘的窗口</h1>
+    <p class="lab-intro">假如产品只保留最近的对话，最早交代的信息会怎样丢失？</p>
+
+    <div class="lab-controls">
+      <label>窗口 <input id="win" type="range" min="40" max="260" step="10" value="220"> <output id="winOut" for="win">220 字</output></label>
+      <button class="btn quiet" id="chat" type="button">再闲聊一句</button>
+      <button class="btn quiet" id="reset" type="button">重来</button>
+    </div>
+    <p class="c-meter" id="meter"></p>
+
+    <ol class="c-chat" id="log" aria-label="对话记录"></ol>
+    <div class="c-answer" id="answer" aria-live="polite"><p></p><p class="c-flag"></p></div>
+
+    <p class="lab-note">这里用字数粗略代替 token，对话是示意。这里只演示丢弃最早消息的一种策略，回答是预设文案，不是真实模型输出。实际产品也可能压缩或检索历史；涉及过敏等关键信息，还需要可靠保存并在使用前核对。</p>
+  </div>
+</main>
+<footer class="wrap foot">
+  <a href="mailto:hikinll@163.com">hikinll@163.com</a>
+  <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">湘ICP备2026055700号</a>
+</footer>
+<script>
+(function () {
+  'use strict';
+  const base = [
+    ['me', '你好，帮我规划一下这周的晚饭吧。'],
+    ['me', '先说一下：我对花生过敏。', true],
+    ['ai', '记住了。你平时偏爱什么口味？'],
+    ['me', '喜欢下饭的，辣一点也可以。'],
+    ['ai', '好，那我多安排几道川菜和家常菜。'],
+    ['me', '对了，周三我要加班，晚饭得快。'],
+    ['ai', '周三就做十分钟能出锅的。']
+  ];
+  const extra = [
+    ['me', '今天地铁好挤，差点没挤上去。'],
+    ['ai', '辛苦了，到家先歇一会儿。'],
+    ['me', '周末可能下雨，本来想去爬山。'],
+    ['ai', '下雨的话可以在家看部电影。'],
+    ['me', '最近在追一部悬疑剧，挺上头。'],
+    ['ai', '悬疑剧配夜宵，正合适。'],
+    ['me', '同事推荐我学做面包，你觉得难吗？'],
+    ['ai', '入门不难，先从软欧包开始。']
+  ];
+  const question = ['me', '晚饭吃什么好？'];
+
+  const win = document.getElementById('win');
+  const winOut = document.getElementById('winOut');
+  const log = document.getElementById('log');
+  const meter = document.getElementById('meter');
+  const answer = document.getElementById('answer');
+  let msgs, extraIdx;
+
+  function reset() {
+    msgs = base.map(m => m.slice());
+    extraIdx = 0;
+    draw(false);
+  }
+  function draw(animateLast) {
+    const budget = parseInt(win.value, 10);
+    winOut.textContent = budget + ' 字';
+    const all = msgs.concat([question]);
+    // 从最新一句往前数，装满窗口为止
+    let used = 0, firstIn = all.length;
+    for (let i = all.length - 1; i >= 0; i--) {
+      const len = all[i][1].length;
+      if (used + len > budget && i < all.length - 1) break;
+      used += len; firstIn = i;
+    }
+    const total = all.reduce((s, m) => s + m[1].length, 0);
+    meter.textContent = `对话共 ${total} 字，模型看得见最近的 ${used} 字`;
+    log.innerHTML = '';
+    all.forEach((m, i) => {
+      if (i === firstIn && firstIn > 0) {
+        const edge = document.createElement('li');
+        edge.className = 'c-edge'; edge.textContent = '窗口从这里开始';
+        log.appendChild(edge);
+      }
+      const li = document.createElement('li');
+      li.textContent = m[1];
+      li.className = (m[0] === 'me' ? 'me' : 'ai') + (m[2] ? ' key' : '') + (i < firstIn ? ' out' : '');
+      if (animateLast && i === all.length - 2) li.classList.add('new');
+      log.appendChild(li);
+    });
+    const remembers = all.some((m, i) => m[2] && i >= firstIn);
+    const [line, flag] = answer.children;
+    if (remembers) {
+      line.textContent = 'AI：来份番茄牛腩吧，下饭又不辣过头，也不含花生。';
+      flag.textContent = '它还看得见“我对花生过敏”。';
+    } else {
+      line.textContent = 'AI：来份宫保鸡丁吧，花生脆脆的，特别下饭！';
+      flag.textContent = '过敏那句已经掉出窗口，它忘了。';
+    }
+    answer.classList.toggle('forgot', !remembers);
+  }
+  document.getElementById('chat').addEventListener('click', () => {
+    const pair = [extra[extraIdx % extra.length], extra[(extraIdx + 1) % extra.length]];
+    extraIdx += 2;
+    msgs.push(pair[0].slice(), pair[1].slice());
+    draw(true);
+  });
+  document.getElementById('reset').addEventListener('click', reset);
+  win.addEventListener('input', () => draw(false));
+  reset();
+})();
+</script>
+</body>
+</html>
