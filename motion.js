@@ -80,48 +80,29 @@
   }
 
 
-  // ---------- 文章：滚动叠卡 ----------
+  // ---------- 文章：卡片进入视野时依次叠上来；左侧目录跟随 ----------
   const stackSec = document.querySelector('.stack-section');
-  const stack = stackSec && stackSec.querySelector('.stack');
-  const cards = stack ? [...stack.children] : [];
+  const cards = stackSec ? [...stackSec.querySelectorAll('.card')] : [];
   const stackLinks = stackSec ? [...stackSec.querySelectorAll('.stack-nav a')] : [];
-  const wide = matchMedia('(min-width: 821px)');
-  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  function stackMode() {
-    const on = wide.matches && !reduced.matches && cards.length > 1;
-    document.documentElement.classList.toggle('stacking', on);
-    if (!on) cards.forEach(c => c.style.removeProperty('--y'));
-    return on;
-  }
-  function stackSegment() {
-    const top = header.offsetHeight;
-    const total = stackSec.offsetHeight - (innerHeight - top);
-    const p = total > 0 ? Math.min(1, Math.max(0, (top - stackSec.getBoundingClientRect().top) / total)) : 0;
-    return { seg: p * (cards.length - 1), total, top };
+  if (cards.length && 'IntersectionObserver' in window && !reduced.matches) {
+    document.documentElement.classList.add('cards-in');
+    cards.forEach((c, i) => c.style.setProperty('--d', i * 0.12 + 's'));
+    const cio = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); cio.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -10% 0px' });
+    cards.forEach(c => cio.observe(c));
   }
   function stackUpdate() {
-    if (!stackSec) return;
-    if (!document.documentElement.classList.contains('stacking')) return;
-    const { seg } = stackSegment();
-    const h = stack.offsetHeight;
-    const head = cards[0].querySelector('.card-head').offsetHeight + 40;
-    cards.forEach((c, i) => {
-      if (i === 0) return;
-      const t = ease(Math.min(1, Math.max(0, seg - (i - 1))));
-      c.style.setProperty('--y', ((1 - t) * (h + 24) + t * i * head).toFixed(1) + 'px');
-    });
-    const active = Math.min(cards.length - 1, Math.round(seg));
+    if (!stackLinks.length) return;
+    const mid = innerHeight * 0.45;
+    let active = 0;
+    cards.forEach((c, i) => { if (c.getBoundingClientRect().top < mid) active = i; });
     stackLinks.forEach((a, i) => a.classList.toggle('on', i === active));
   }
   stackLinks.forEach((a, i) => a.addEventListener('click', e => {
-    if (!document.documentElement.classList.contains('stacking')) return;
     e.preventDefault();
-    const { total, top } = stackSegment();
-    const y = scrollY + stackSec.getBoundingClientRect().top - top + total * i / (cards.length - 1);
-    scrollTo({ top: y, behavior: 'smooth' });
+    cards[i].scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'center' });
   }));
-  wide.addEventListener('change', () => { stackMode(); request(); });
-  stackMode();
 
   // ---------- 生长带：茎的高度随滚动起伏 ----------
   const stems = document.querySelector('.stems');
@@ -175,8 +156,7 @@
   addEventListener('scroll', request, { passive: true });
   addEventListener('resize', request);
   reduced.addEventListener('change', () => {
-    if (reduced.matches) document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
-    stackMode();
+    if (reduced.matches) document.querySelectorAll('.reveal, .card').forEach(el => el.classList.add('in'));
     request();
   });
   addEventListener('hashchange', request);
