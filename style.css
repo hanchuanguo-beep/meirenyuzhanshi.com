@@ -77,6 +77,14 @@ nav a:hover, .foot a:hover { color: var(--ink); text-decoration: underline; text
   transform: scaleX(0); transform-origin: left; pointer-events: none;
 }
 
+/* 首页顶栏：载入时轻轻浮现 */
+.pre-ready .home .brand, .pre-ready .home nav a { opacity: 0; transform: translateY(10px); }
+.home .brand, .home nav a { transition: opacity 1s cubic-bezier(.22, .61, .36, 1), transform 1s cubic-bezier(.22, .61, .36, 1), color .2s; display: inline-block; }
+.home nav a:nth-child(1) { transition-delay: .08s; }
+.home nav a:nth-child(2) { transition-delay: .16s; }
+.home nav a:nth-child(3) { transition-delay: .24s; }
+.home nav a:hover { transition-delay: 0s; }
+
 /* ---------- 开场 ---------- */
 .hero {
   position: relative;
@@ -259,6 +267,27 @@ h2 {
 /* 卡片进入视野时一张张从下方叠上来，不占额外滚动距离 */
 .cards-in .card { opacity: 0; transform: translateY(40px); transition: opacity .6s, transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0s); }
 .cards-in .card.in { opacity: 1; transform: none; }
+
+/* 桌面：文章卡片排在一个横放的“滚筒”上，随页面滚动慢慢转到下一篇（不拦截滚动） */
+.drum-on .drum-stage {
+  --R: 520px; --step: 28deg; --ch: 236px;
+  position: relative; height: min(620px, 80svh);
+  perspective: 1400px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 13%, #000 87%, transparent);
+          mask-image: linear-gradient(transparent, #000 13%, #000 87%, transparent);
+}
+.drum-on .stack {
+  position: absolute; left: 0; right: 0; top: 50%; height: 0;
+  display: block; transform-style: preserve-3d;
+  transform: translateZ(calc(var(--R) * -1)) rotateX(var(--a, 0deg));
+}
+.drum-on .card {
+  position: absolute; left: 0; right: 0; top: calc(var(--ch) / -2); height: var(--ch);
+  transform: rotateX(calc(var(--i) * var(--step) * -1)) translateZ(var(--R));
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.drum-on .card > a { height: 100%; overflow: hidden; }
+.drum-on .card:not(.front) > a { cursor: n-resize; }
 
 /* ---------- 生长带：随滚动起伏的茎 ---------- */
 .stems {
