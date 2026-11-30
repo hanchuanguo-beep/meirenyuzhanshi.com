@@ -8,6 +8,7 @@
   <meta property="og:title" content="一封邮件就能让AI泄露机密？终于搞懂了什么是Agent安全">
   <meta property="og:description" content="从 EchoLeak 讲起，拆解提示词注入、工具权限和数据外流，再用邮件助手演示如何设计安全的 Agent。">
   <meta property="og:url" content="https://meirenyuzhanshi.com/articles/agent-security.html">
+  <meta property="og:image" content="https://meirenyuzhanshi.com/articles/agent-security/cover.jpg">
   <title>一封邮件就能让AI泄露机密？终于搞懂了什么是Agent安全 · 郭晗川</title>
   <link rel="stylesheet" href="../style.css?v=20261129b">
 </head>
@@ -17,6 +18,7 @@
     <article class="article-page long-read">
       <h1>一封邮件就能让AI泄露机密？终于搞懂了什么是Agent安全</h1>
       <p class="label">郭晗川 · <time datetime="2026-09-20">2026-09-20</time></p>
+      <img class="article-cover" src="agent-security/cover.jpg" alt="带警示标记的邮件向 AI 芯片传递信号" width="1922" height="818" decoding="async">
       <details class="article-toc"><summary>文章目录</summary><ul><li><a href="#section-1">01 一封邮件，为什么能成为AI的攻击入口？</a></li><li><a href="#section-2">02 当AI从聊天工具变成执行者，安全问题就变了</a></li><li><a href="#section-3">03 一场Agent攻击，究竟是怎么发生的？</a></li><li><a href="#section-4">04 除了提示词注入，Agent还有哪些安全风险？</a></li><li><a href="#section-5">05 如何设计一个安全的Agent？先做好这五件事</a></li><li><a href="#section-6">06 AI产品经理应该怎么做？把Agent安全写进PRD</a></li><li><a href="#section-7">07 Agent安全评测：别只看AI最后说了什么</a></li><li><a href="#section-8">08 实战：如果我要做一个企业邮件Agent，会怎么设计？</a></li><li><a href="#section-9">09 写在最后：我们究竟需要一个什么样的Agent？</a></li></ul></details>
       <p>2025年6月，微软Microsoft 365 Copilot被披露存在一个严重的安全漏洞。</p>
 <p>攻击者只需要构造一封特殊的邮件，就有可能诱导Copilot泄露用户能够访问的企业敏感信息。</p>
