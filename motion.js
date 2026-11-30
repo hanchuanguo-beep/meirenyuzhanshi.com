@@ -130,7 +130,7 @@
   function go() { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } }
   function aim(i) { target = i * STEP; manualAt = scrollY; go(); }
   function setDrum(initial) {
-    const on = !!stage && wide.matches && !reduced.matches && cards.length > 1;
+    const on = !!stage && wide.matches && !reduced.matches && cards.length > 1 && cards.length <= 6;
     drumOn = on;
     root.classList.toggle('drum-on', on);
     if (on) {
