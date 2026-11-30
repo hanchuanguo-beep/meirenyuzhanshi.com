@@ -8,7 +8,6 @@
   <meta property="og:title" content="AI御三家是哪三家？别先比谁更强，先分清你在比什么">
   <meta property="og:description" content="分清公司、产品和模型，再用同一份材料实测三家 AI，看它们到底差在哪。">
   <meta property="og:url" content="https://meirenyuzhanshi.com/articles/ai-san-jia.html">
-  <meta property="og:image" content="https://meirenyuzhanshi.com/articles/ai-san-jia/cover.jpg">
   <title>AI御三家是哪三家？别先比谁更强，先分清你在比什么 · 郭晗川</title>
   <link rel="stylesheet" href="../style.css?v=20261129b">
 </head>
@@ -18,7 +17,6 @@
     <article class="article-page long-read">
       <h1>AI御三家是哪三家？别先比谁更强，先分清你在比什么</h1>
       <p class="label">郭晗川 · <time datetime="2026-09-06">2026-09-06</time></p>
-      <img class="article-cover" src="ai-san-jia/cover.jpg" alt="一位读者拿着清单，对照三个 AI 聊天窗口" width="1922" height="818" decoding="async">
       <details class="article-toc"><summary>文章目录</summary><ul><li><a href="#section-1">01｜先回答：AI 御三家是哪三家</a></li><li><a href="#section-2">02｜用一辆车把概念钉死：公司、产品、模型、工具、订阅</a></li><li><a href="#section-3">03｜别先比谁最强，先分清你在比三层东西</a></li><li><a href="#section-4">04｜看懂模型名字：不是玄学，是档位说明书</a></li><li><a href="#section-5">05｜用三分钟人话，搞懂 Token、Transformer、Attention</a></li><li><a href="#section-6">06｜训练和推理：它为什么看起来「有个性」</a></li><li><a href="#section-7">07｜真正拉开差距的，是这六个维度</a></li><li><a href="#section-8">08｜按使用场景选型：先匹配工作，再谈偏好</a></li><li><a href="#section-9">09｜榜单怎么读：它测的是题，不是你的人生</a></li><li><a href="#section-10">10｜比任何榜单都重要：用自己的材料做对照实验</a></li><li><a href="#section-11">11｜API、Agent、MCP：从「会聊天」到「能进工作流」</a></li><li><a href="#section-12">12｜给中国小城市使用者的落地建议：别追最强，追「今晚能用」</a></li><li><a href="#section-13">13｜方法论：一套你明天就能用的「御三家对照表」</a></li><li><a href="#section-14">14｜收束：御三家的差别，本质是「你把什么托付给谁」</a></li></ul></details>
       <p>很多人第一次接触 AI，不是先学会提问，而是先学会焦虑。</p>
 <p>群里有人说 ChatGPT 已经换代了；短视频里有人说 Gemini 看视频更强；程序员朋友又说：写代码还得上 Claude。你打开三个网页，三个名字，三个界面，看着都像聊天框。于是最常听到的问题变成：</p>
@@ -29,7 +27,6 @@
 <p>人在二三线城市、刚开始摸这些工具，最怕的往往不是「用得不够高级」，而是一上来就把别人的结论当成自己的标准。别人在硅谷测编程，你在本地店里写活动文案；别人比榜单分数，你比能不能少加班半小时。对象不同，结论不能照搬。</p>
 <p>这篇文章不帮你站队。我想先把这件事讲清楚：AI 御三家是哪三家，差别差在哪，以及——你到底在比什么。</p>
 <p>分不清这一点，后面的「测评」「最强」「碾压」多半是噪音。</p>
-<figure><img src="ai-san-jia/image1.jpg" alt="" width="1664" height="936" loading="lazy"><figcaption>面对三个几乎一样的聊天窗口，先别急着问谁更强</figcaption></figure>
 <h2 id="section-1">01｜先回答：AI 御三家是哪三家</h2>
 <p>所谓「AI 御三家」，在当前公开讨论里，通常指这三家公司及其主力产品：</p>
 <div class="article-table" role="region" aria-label="公司、产品和模型对照表" tabindex="0"><table><thead><tr><th scope="col">公司</th><th scope="col">常见产品名</th><th scope="col">模型家族</th></tr></thead><tbody><tr><th scope="row">OpenAI</th><td>ChatGPT</td><td>GPT 系列</td></tr><tr><th scope="row">Google</th><td>Gemini</td><td>Gemini 系列</td></tr><tr><th scope="row">Anthropic</th><td>Claude</td><td>Claude 系列</td></tr></tbody></table></div>
@@ -44,7 +41,6 @@
 <p>你说的是网页/App，还是背后那颗「发动机」？</p>
 <p>分不清这个，后面的比较很容易串台。</p>
 <h2 id="section-2">02｜用一辆车把概念钉死：公司、产品、模型、工具、订阅</h2>
-<figure><img src="ai-san-jia/image2.jpg" alt="" width="1664" height="936" loading="lazy"><figcaption>公司像制造商，产品像整车，模型像发动机</figcaption></figure>
 <p>带产品新人入门时，我不太主张一上来就背英文缩写。缩写记不住，场景却天天遇到。不如先借一个更土、也更稳的比喻：</p>
 <p>把大模型想成买车、开车、用车。</p>
 <ul>
@@ -155,7 +151,6 @@
 <p>（产品如果提供「记忆」功能，那是产品层另外存了偏好，不等于模型本体被你训练了。）</p>
 <p>所以比较三家时，别神话「它懂我」。更准确的说法是：在你给的上下文、工具和设置下，它这次表现如何。</p>
 <h2 id="section-7">07｜真正拉开差距的，是这六个维度</h2>
-<figure><img src="ai-san-jia/image3.jpg" alt="" width="1664" height="936" loading="lazy"><figcaption>用同一把尺子量：六个比较维度</figcaption></figure>
 <p>御三家到底差在哪？我不建议背「A 擅长什么、B 擅长什么」的营销句。更稳的办法是用同一套尺子量。下面六个维度，来自可复用的产品验收思路，也贴近笔记里的框架。</p>
 <h3>1）推理：能不能同时满足多个约束</h3>
 <p>好的推理，不是文笔漂亮，而是：</p>
@@ -258,7 +253,6 @@
 <p>如果榜单测的是竞赛数学，而你每天要写门店促销短信，那个第一名对你的参考价值就很有限。</p>
 <p>别人的榜，解决不了你店里的班。</p>
 <h2 id="section-10">10｜比任何榜单都重要：用自己的材料做对照实验</h2>
-<figure><img src="ai-san-jia/image4.jpg" alt="" width="1664" height="936" loading="lazy"><figcaption>同一份材料、三家同测，按可用/勉强/出局裁决</figcaption></figure>
 <p>这是全文最想交给你的方法。</p>
 <p>不要再问「网上谁赢了」。问：</p>
 <p>同一份材料、同一套提示、尽量接近的工具与设置，三家分别表现如何？</p>
