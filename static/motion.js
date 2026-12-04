@@ -197,6 +197,34 @@
     // 点到斜着的卡片，先把它转到正面；点正面的卡片才打开
     if (drumOn && !c.classList.contains('front')) { e.preventDefault(); aim(g - page * PER); }
   }));
+  // 鼠标在滚筒上滑动 / 拖动：转到上一篇或下一篇；转到头再滑，页面照常滚动
+  if (stage) {
+    let acc = 0, lockUntil = 0, cur = () => Math.round(target / STEP);
+    stage.addEventListener('wheel', e => {
+      if (!drumOn || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+      const dir = e.deltaY > 0 ? 1 : -1, next = cur() + dir;
+      if (next < 0 || next > cards.length - 1) { acc = 0; return; }
+      e.preventDefault();
+      const now = performance.now();
+      if (now < lockUntil) return;
+      acc += e.deltaY;
+      if (Math.abs(acc) >= 40) { acc = 0; lockUntil = now + 380; aim(next); }
+    }, { passive: false });
+    let dragY = null, moved = false;
+    stage.addEventListener('pointerdown', e => { if (drumOn && e.pointerType === 'mouse') { dragY = e.clientY; moved = false; } });
+    addEventListener('pointermove', e => {
+      if (dragY === null) return;
+      const d = dragY - e.clientY;
+      if (Math.abs(d) > 50) {
+        const next = Math.max(0, Math.min(cards.length - 1, cur() + (d > 0 ? 1 : -1)));
+        if (next !== cur()) aim(next);
+        dragY = e.clientY; moved = true;
+      }
+    });
+    addEventListener('pointerup', () => { dragY = null; });
+    stage.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    stage.addEventListener('dragstart', e => e.preventDefault());
+  }
   function flipTo(n) {
     if (n === page || n < 0 || n >= pages) return;
     const run = () => {
