@@ -1,6 +1,6 @@
 ---
 title: 一封邮件就能让AI泄露机密？终于搞懂了什么是Agent安全
-date: '2026-09-20'
+date: '2026-05-21'
 description: 从 EchoLeak 讲起，拆解提示词注入、工具权限和数据外流，再用邮件助手演示如何设计安全的 Agent。
 tags: []
 cover: cover.jpg
