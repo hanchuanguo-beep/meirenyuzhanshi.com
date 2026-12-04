@@ -135,7 +135,7 @@
     root.classList.toggle('drum-on', on);
     if (on) {
       root.classList.remove('cards-in');
-      target = scrollTarget(); angle = target; vel = 0; paint();
+      target = 0; angle = 0; vel = 0; paint();
     } else {
       if (drumEl) drumEl.style.removeProperty('--a');
       cards.forEach(c => c.classList.remove('front'));
@@ -154,9 +154,7 @@
   function stackUpdate() {
     if (!stackLinks.length) return;
     if (drumOn) {
-      if (manualAt !== null) { if (Math.abs(scrollY - manualAt) < 80) return; manualAt = null; }
-      const t = scrollTarget();
-      if (Math.abs(t - target) > 0.001) { target = t; go(); }
+      // 滚筒不再跟随页面滚动，只由目录和点击卡片转动，页面可以直接滑过文章区
       return;
     }
     const mid = innerHeight * 0.45;

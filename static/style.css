@@ -268,10 +268,10 @@ h2 {
 .cards-in .card { opacity: 0; transform: translateY(40px); transition: opacity .6s, transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0s); }
 .cards-in .card.in { opacity: 1; transform: none; }
 
-/* 桌面：文章卡片排在一个横放的“滚筒”上，随页面滚动慢慢转到下一篇（不拦截滚动） */
+/* 桌面：文章卡片排在一个横放的“滚筒”上，指目录或点卡片转动，不随页面滚动 */
 .drum-on .drum-stage {
   --R: 520px; --step: 28deg; --ch: 236px;
-  position: relative; height: min(620px, 80svh);
+  position: relative; height: min(440px, 60svh);
   perspective: 1400px; overflow: hidden;
   -webkit-mask-image: linear-gradient(transparent, #000 13%, #000 87%, transparent);
           mask-image: linear-gradient(transparent, #000 13%, #000 87%, transparent);
