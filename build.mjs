@@ -153,8 +153,39 @@ function build() {
   fs.writeFileSync(path.join(OUT, 'index.html'), fill(indexTpl, {
     NAV: navHtml,
     CARDS: cardsHtml,
+    COUNT: String(posts.length),
     OG_IMAGE: withCover ? `${SITE}/articles/${withCover.slug}/${withCover.cover}` : '',
   }));
+  // 全部文章页：按年份分组
+  const years = {};
+  posts.forEach((p) => (years[p.date.slice(0, 4)] ||= []).push(p));
+  const list = Object.keys(years).sort().reverse().map((y) => `      <h2>${y}</h2>\n      <ul>\n` + years[y].map((p) =>
+    `        <li><a href="${p.slug}.html"><time datetime="${p.date}">${p.date.slice(5).replace('-', '.')}</time><strong>${esc(p.title)}</strong><span>${esc(p.summary)}</span></a></li>`).join('\n') + '\n      </ul>').join('\n');
+  fs.writeFileSync(path.join(OUT, 'articles', 'index.html'), `<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="郭晗川的全部文章，共 ${posts.length} 篇。">
+  <meta property="og:title" content="全部文章 · 郭晗川">
+  <meta property="og:url" content="${SITE}/articles/">
+  <title>全部文章 · 郭晗川</title>
+  <link rel="stylesheet" href="../style.css?v=20261204l">
+  <link rel="canonical" href="${SITE}/articles/">
+</head>
+<body>
+  <header class="wrap top"><a class="brand" href="../index.html#articles">← 返回首页</a></header>
+  <main class="wrap">
+    <article class="article-page archive">
+      <h1>全部文章</h1>
+      <p class="label">共 ${posts.length} 篇</p>
+${list}
+    </article>
+  </main>
+<footer class="wrap foot"><a href="mailto:hikinll@163.com">hikinll@163.com</a><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">湘ICP备2026055700号</a></footer>
+</body>
+</html>
+`);
   console.log(`已生成 ${posts.length} 篇文章 → _site/`);
 }
 
