@@ -568,3 +568,13 @@ input[type="range"] { flex: 1; accent-color: var(--accent); }
 .card-body p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .stack-nav a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .card-body p:only-child { grid-column: 1 / -1; -webkit-line-clamp: 4; max-width: 46em; }
+
+/* ---------- 项目：命令行小工具 ---------- */
+.v-cli { display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 0 18px; font: .78rem/1.4 var(--mono); color: var(--muted); background: var(--paper-2); }
+.v-cli b { color: var(--ink); font-weight: 600; }
+.v-cli span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v-cli i { font-style: normal; color: var(--stem); }
+.proj-meta { display: block; margin-top: 10px; font: .78rem/1.4 var(--mono); color: var(--muted); }
+.proj-meta span { color: var(--accent); }
+.proj-note { margin: 18px 0 0; font-size: .85rem; color: var(--muted); }
+#projects { position: relative; isolation: isolate; }

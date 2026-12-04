@@ -13,9 +13,9 @@
 <title>郭晗川 · AI 产品经理</title>
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="fonts/serif-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261204e">
+<link rel="stylesheet" href="style.css?v=20261204f">
 <script defer src="garden.js"></script>
-<script defer src="motion.js?v=20261204e"></script>
+<script defer src="motion.js?v=20261204f"></script>
 </head>
 <body class="home">
 <div class="reading-progress" aria-hidden="true"></div>
@@ -23,7 +23,7 @@
 <header class="wrap top">
   <a class="brand" href="#top">郭晗川</a>
   <nav aria-label="主导航">
-    <a href="#articles">文章</a><a href="#lab">实验</a><a href="#about">关于</a>
+    <a href="#articles">文章</a><a href="#lab">实验</a><a href="#projects">项目</a><a href="#about">关于</a>
   </nav>
 </header>
 <main id="top">
@@ -84,6 +84,37 @@
         </a>
       </li>
     </ul>
+  </section>
+
+  <section id="projects" class="wrap section" aria-labelledby="projects-title">
+    <h2 id="projects-title">项目</h2>
+    <ul class="lab-cards">
+      <li>
+        <a href="https://github.com/hanchuanguo-beep/file-match-report" target="_blank" rel="noopener noreferrer">
+          <div class="lab-visual v-cli" aria-hidden="true"><b>$ file-match-report ~/照片</b><span>3 组重复 · 可省 1.2 GB</span><span><i>a.jpg = 备份/a.jpg</i></span></div>
+          <h3 class="entry-title">重复文件报告</h3>
+          <p>按大小分组、再比对内容，找出真正重复的文件。</p>
+          <small class="proj-meta">Python · 命令行 · <span>查看源码 ↗</span></small>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/hanchuanguo-beep/worktree-status" target="_blank" rel="noopener noreferrer">
+          <div class="lab-visual v-cli" aria-hidden="true"><b>$ worktree-status</b><span>main ··· 干净</span><span><i>post/demo ··· 2 处改动</i></span></div>
+          <h3 class="entry-title">工作树一览</h3>
+          <p>一眼看清本机每个 Git 工作树在哪个分支、有没有没提交的改动。</p>
+          <small class="proj-meta">Python · 命令行 · <span>查看源码 ↗</span></small>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/hanchuanguo-beep/link-sorter" target="_blank" rel="noopener noreferrer">
+          <div class="lab-visual v-cli" aria-hidden="true"><b>$ link-sorter notes.txt</b><span>example.com · 4 条</span><span><i>- [ ] 稍后阅读…</i></span></div>
+          <h3 class="entry-title">链接整理</h3>
+          <p>把一堆网址按网站分好类，合并重复，生成一份阅读待办。</p>
+          <small class="proj-meta">Python · 命令行 · <span>查看源码 ↗</span></small>
+        </a>
+      </li>
+    </ul>
+    <p class="proj-note">都是参考开源项目独立实现的小工具，示例为虚构数据。</p>
   </section>
 
   <section id="about" class="wrap section collection" aria-labelledby="about-title">
