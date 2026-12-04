@@ -563,3 +563,8 @@ input[type="range"] { flex: 1; accent-color: var(--accent); }
   -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
           mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
 }
+
+/* 卡片摘要最多三行，目录项最多两行 */
+.card-body p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.stack-nav a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.card-body p:only-child { grid-column: 1 / -1; -webkit-line-clamp: 4; max-width: 46em; }

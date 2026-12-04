@@ -13,6 +13,8 @@ const STAGES = { '萌芽': ['stage-1', '萌芽：还是想法'], '生长': ['sta
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fail = (msg) => { console.error('构建失败：' + msg); process.exit(1); };
+// 没写短标题时，取标题里第一个“：”或“？”之前的部分
+const autoShort = (t) => { const m = t.match(/^(.{4,}?)[：？?:]/); return m ? m[1].trim() : t; };
 const fill = (tpl, map) => tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => map[k] ?? '');
 
 function toDate(v, file) {
@@ -64,8 +66,8 @@ function readPosts() {
       title: String(fm.title),
       description: String(fm.description || ''),
       tags: fm.tags || [],
-      shortTitle: String(fm.short_title || fm.title),
-      navLabel: String(fm.nav_label || fm.short_title || fm.title),
+      shortTitle: String(fm.short_title || autoShort(String(fm.title))),
+      navLabel: String(fm.nav_label || fm.short_title || autoShort(String(fm.title))),
       summary: String(fm.summary || fm.description || ''),
       coverAlt: String(fm.cover_alt || ''),
       coverSize: fm.cover_size,
