@@ -13,8 +13,9 @@
   --ink: #25231f;
   --muted: #6a655b;
   --line: #ddd5c4;
-  --accent: #c2553a;
-  --stem: #5b6447;
+  --accent: #b04c3b;
+  --stem: #4c5a55;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --tint: #ece7d6;
   --serif: "SerifSC", "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif;
   /* 兼容旧文章页里的变量名 */
@@ -537,3 +538,28 @@ input[type="range"] { flex: 1; accent-color: var(--accent); }
 }
 .window .rows.c4 { grid-template-columns: auto repeat(3, auto); justify-content: start; }
 .window .rows span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- 专业感：等宽字、细网格、刻度 ---------- */
+.pager, .window, .foot, .card-head time, .entry-list time { font-family: var(--mono); }
+.pager .pg-num { letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+.foot { font-size: .8rem; letter-spacing: .03em; }
+.stack-section, #lab { position: relative; isolation: isolate; }
+.stack-section::before, #lab::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(76, 90, 85, .07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(76, 90, 85, .07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 35%, transparent 80%);
+          mask-image: radial-gradient(ellipse at center, #000 35%, transparent 80%);
+}
+.stack-section::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(76, 90, 85, .35) 1px, transparent 1px),
+    linear-gradient(to right, rgba(76, 90, 85, .18) 1px, transparent 1px);
+  background-size: 96px 10px, 12px 5px;
+  background-repeat: repeat-x;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+}
