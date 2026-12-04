@@ -640,3 +640,14 @@ input[type="range"] { flex: 1; accent-color: var(--accent); }
 .archive time { font: .85rem var(--mono); color: var(--muted); padding-top: 2px; }
 .archive strong { font-weight: 600; transition: color .2s; }
 .archive li span { grid-column: 2; font-size: .9rem; color: var(--muted); }
+
+/* 翻页键：细线箭头，悬停时向外伸一点 */
+.pg-ctrl { display: flex; align-items: center; gap: 6px; }
+.pager .pg-prev, .pager .pg-next { width: 40px; height: 30px; border: 0; border-radius: 0; background: none; padding: 0; color: var(--ink); opacity: .7; display: grid; place-items: center; cursor: pointer; transition: opacity .2s, color .2s, transform .25s cubic-bezier(.2,.7,.2,1); }
+.pager .pg-prev svg, .pager .pg-next svg { width: 24px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.pager .pg-prev:hover:not(:disabled) { opacity: 1; color: var(--accent); transform: translateX(-3px); }
+.pager .pg-next:hover:not(:disabled) { opacity: 1; color: var(--accent); transform: translateX(3px); }
+.pager .pg-prev:disabled, .pager .pg-next:disabled { opacity: .2; cursor: default; }
+.pager { flex-wrap: wrap; row-gap: 10px; }
+.pg-ctrl { margin-left: -8px; }
+.pg-all { flex-basis: 100%; }

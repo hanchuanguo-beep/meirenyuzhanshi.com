@@ -115,6 +115,8 @@
     if (pager) {
       pager.hidden = pages < 2;
       // 页码：页数多时只显示首页、末页和当前页前后各一页
+      pager.querySelector('.pg-prev').disabled = page === 0;
+      pager.querySelector('.pg-next').disabled = page === pages - 1;
       const nums = pager.querySelector('.pg-nums');
       const show = [];
       for (let k = 0; k < pages; k++) if (pages <= 7 || k === 0 || k === pages - 1 || Math.abs(k - page) <= 1) show.push(k);
@@ -275,6 +277,8 @@
     }, 200);
   }
   if (pager) {
+    pager.querySelector('.pg-prev').addEventListener('click', () => flipTo(page - 1));
+    pager.querySelector('.pg-next').addEventListener('click', () => flipTo(page + 1));
     // 键盘左右键也能翻页（焦点在文章区时）
     stackSec.addEventListener('keydown', e => {
       if (e.key === 'ArrowRight') flipTo(page + 1);
