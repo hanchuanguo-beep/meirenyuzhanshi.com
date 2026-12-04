@@ -239,6 +239,15 @@ h2 {
 .stack-nav a:hover, .stack-nav a.on { color: var(--ink); }
 .stack-nav a.on { transform: translateX(2px); }
 .stack-nav a.on::before { background: var(--accent); }
+/* 文章翻页：一次 3 篇 */
+.stack-nav li[hidden], .stack .card[hidden] { display: none; }
+.pager { display: flex; align-items: center; gap: 12px; margin-top: 20px; font-size: .9rem; color: var(--muted); }
+.pager[hidden] { display: none; }
+.pager button { font: inherit; color: var(--ink); background: none; border: 1px solid currentColor; border-radius: 999px; width: 34px; height: 34px; cursor: pointer; opacity: .75; transition: opacity .2s, color .2s; }
+.pager button:hover:not(:disabled) { opacity: 1; color: var(--accent); }
+.pager button:disabled { opacity: .25; cursor: default; }
+.stack { transition: opacity .25s; }
+.stack.flip { opacity: 0; }
 .stack { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 .card > a {
   display: block;

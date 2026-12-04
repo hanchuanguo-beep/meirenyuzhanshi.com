@@ -96,13 +96,30 @@
   const stackSec = document.querySelector('.stack-section');
   const stage = stackSec && stackSec.querySelector('.drum-stage');
   const drumEl = stage && stage.querySelector('.stack');
-  const cards = stackSec ? [...stackSec.querySelectorAll('.card')] : [];
-  const stackLinks = stackSec ? [...stackSec.querySelectorAll('.stack-nav a')] : [];
+  const allCards = stackSec ? [...stackSec.querySelectorAll('.card')] : [];
+  const allLinks = stackSec ? [...stackSec.querySelectorAll('.stack-nav a')] : [];
   const wide = matchMedia('(min-width: 821px)');
-  const STEP = 28, maxA = (cards.length - 1) * STEP;
+  const PER = 3, pages = Math.max(1, Math.ceil(allCards.length / PER));
+  const pager = stackSec && stackSec.querySelector('.pager');
+  const STEP = 28;
+  let cards = [], stackLinks = [], maxA = 0, page = 0;
   let drumOn = false, angle = 0, vel = 0, target = 0, manualAt = null, raf = 0, last = 0;
-  cards.forEach((c, i) => c.style.setProperty('--i', i));
-
+  function showPage(n) {
+    page = Math.max(0, Math.min(pages - 1, n));
+    const lo = page * PER, hi = lo + PER;
+    allCards.forEach((c, i) => { c.hidden = i < lo || i >= hi; });
+    allLinks.forEach((a, i) => { a.parentElement.hidden = i < lo || i >= hi; });
+    cards = allCards.slice(lo, hi); stackLinks = allLinks.slice(lo, hi);
+    cards.forEach((c, i) => c.style.setProperty('--i', i));
+    maxA = (cards.length - 1) * STEP;
+    if (pager) {
+      pager.hidden = pages < 2;
+      pager.querySelector('.pg-num').textContent = (page + 1) + ' / ' + pages;
+      pager.querySelector('.pg-prev').disabled = page === 0;
+      pager.querySelector('.pg-next').disabled = page === pages - 1;
+    }
+  }
+  showPage(0);
   function scrollTarget() {
     const r = stage.getBoundingClientRect();
     const c = r.top + r.height / 2;
@@ -112,7 +129,10 @@
     drumEl.style.setProperty('--a', angle.toFixed(3) + 'deg');
     const act = Math.round(angle / STEP);
     stackLinks.forEach((a, i) => a.classList.toggle('on', i === act));
-    cards.forEach((c, i) => c.classList.toggle('front', i === act));
+    allCards.forEach(c => c.classList.remove('front'));
+    if (cards[act]) cards[act].classList.add('front');
+    allLinks.forEach(a => a.classList.remove('on'));
+    if (stackLinks[act]) stackLinks[act].classList.add('on');
   }
   function tick(t) {
     raf = 0;
@@ -130,7 +150,7 @@
   function go() { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } }
   function aim(i) { target = i * STEP; manualAt = scrollY; go(); }
   function setDrum(initial) {
-    const on = !!stage && wide.matches && !reduced.matches && cards.length > 1 && cards.length <= 6;
+    const on = !!stage && wide.matches && !reduced.matches && cards.length > 0;
     drumOn = on;
     root.classList.toggle('drum-on', on);
     if (on) {
@@ -145,11 +165,11 @@
   setDrum(true);
   if (!drumOn && cards.length && 'IntersectionObserver' in window && !reduced.matches) {
     root.classList.add('cards-in');
-    cards.forEach((c, i) => c.style.setProperty('--d', i * 0.12 + 's'));
+    allCards.forEach((c, i) => c.style.setProperty('--d', (i % PER) * 0.12 + 's'));
     const cio = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); cio.unobserve(e.target); }
     }), { rootMargin: '0px 0px -10% 0px' });
-    cards.forEach(c => cio.observe(c));
+    allCards.forEach(c => cio.observe(c));
   }
   function stackUpdate() {
     if (!stackLinks.length) return;
@@ -162,20 +182,36 @@
     cards.forEach((c, i) => { if (c.getBoundingClientRect().top < mid) active = i; });
     stackLinks.forEach((a, i) => a.classList.toggle('on', i === active));
   }
-  stackLinks.forEach((a, i) => {
+  allLinks.forEach((a, g) => {
     // 桌面：指到目录项，滚筒转到那篇；点击直接打开文章
-    a.addEventListener('mouseenter', () => { if (drumOn) aim(i); });
-    a.addEventListener('focus', () => { if (drumOn) aim(i); });
+    const li = () => g - page * PER;
+    a.addEventListener('mouseenter', () => { if (drumOn) aim(li()); });
+    a.addEventListener('focus', () => { if (drumOn) aim(li()); });
     a.addEventListener('click', e => {
       if (drumOn) return;
       e.preventDefault();
-      cards[i].scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'center' });
+      allCards[g].scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'center' });
     });
   });
-  cards.forEach((c, i) => c.querySelector('a').addEventListener('click', e => {
+  allCards.forEach((c, g) => c.querySelector('a').addEventListener('click', e => {
     // 点到斜着的卡片，先把它转到正面；点正面的卡片才打开
-    if (drumOn && !c.classList.contains('front')) { e.preventDefault(); aim(i); }
+    if (drumOn && !c.classList.contains('front')) { e.preventDefault(); aim(g - page * PER); }
   }));
+  function flipTo(n) {
+    if (n === page || n < 0 || n >= pages) return;
+    const run = () => {
+      showPage(n);
+      cards.forEach(c => c.classList.add('in'));
+      if (drumOn) { target = 0; angle = 0; vel = 0; paint(); } else stackUpdate();
+    };
+    if (reduced.matches || !drumEl) { run(); return; }
+    drumEl.classList.add('flip');
+    setTimeout(() => { run(); drumEl.classList.remove('flip'); }, 250);
+  }
+  if (pager) {
+    pager.querySelector('.pg-prev').addEventListener('click', () => flipTo(page - 1));
+    pager.querySelector('.pg-next').addEventListener('click', () => flipTo(page + 1));
+  }
   wide.addEventListener('change', () => setDrum(false));
 
   // ---------- 生长带：茎的高度随滚动起伏 ----------
