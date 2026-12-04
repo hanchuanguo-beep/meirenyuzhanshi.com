@@ -13,9 +13,9 @@
 <title>郭晗川 · AI 产品经理</title>
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="fonts/serif-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261204g">
+<link rel="stylesheet" href="style.css?v=20261204h">
 <script defer src="garden.js"></script>
-<script defer src="motion.js?v=20261204g"></script>
+<script defer src="motion.js?v=20261204h"></script>
 </head>
 <body class="home">
 <div class="reading-progress" aria-hidden="true"></div>
@@ -23,7 +23,7 @@
 <header class="wrap top">
   <a class="brand" href="#top">郭晗川</a>
   <nav aria-label="主导航">
-    <a href="#articles">文章</a><a href="#lab">实验</a><a href="#projects">项目</a><a href="#about">关于</a>
+    <a href="#articles">文章</a><a href="#projects">项目</a><a href="#lab">实验</a><a href="#about">关于</a>
   </nav>
 </header>
 <main id="top">
@@ -55,7 +55,24 @@
     </div>
   </section>
 
-  <div class="stems" aria-hidden="true"></div>
+  <section id="projects" class="wrap section" aria-labelledby="projects-title">
+    <h2 id="projects-title">项目</h2>
+    <article class="case">
+      <div class="case-head">
+        <h3 class="entry-title">内容双发 SOP</h3>
+        <p>一套人和 AI 协作的内容流程：AI 负责找资料、写初稿、排版、发布和复盘，人只在关键处拍板。</p>
+      </div>
+      <dl class="case-grid">
+        <div><dt>问题</dt><dd>写之前选题、查证，写之后排版、做封面、两个平台各发一遍。一篇文章常常要占掉大半天。</dd></div>
+        <div><dt>判断</dt><dd>给每一步标上「AI 做」还是「我做」。真正需要人的只剩四个关卡：选题、确认、授权、改规则。</dd></div>
+        <div><dt>做法</dt><dd>关卡不写在提示词里，而是写进系统：发布状态只能由本人在工作台上改，AI 物理上越不过去。每次拍板都记下来，攒够 20 条就复盘一次偏好。</dd></div>
+        <div><dt>结果</dt><dd>两条流程跑通：小红书热点笔记，以及网站加公众号长文双发。这个网站上的新文章就是这样发出来的。</dd></div>
+      </dl>
+      <p class="case-lesson">重要的边界，不要只写在提示词里，要写在系统里。</p>
+      <a class="case-link" href="articles/ai-content-sop.html">读完整复盘 →</a>
+    </article>
+    <p class="tools"><span>小工具</span><a href="https://github.com/hanchuanguo-beep/file-match-report" target="_blank" rel="noopener noreferrer">file-match-report</a><a href="https://github.com/hanchuanguo-beep/worktree-status" target="_blank" rel="noopener noreferrer">worktree-status</a><a href="https://github.com/hanchuanguo-beep/link-sorter" target="_blank" rel="noopener noreferrer">link-sorter</a></p>
+  </section>
 
   <section id="lab" class="wrap section" aria-labelledby="lab-title">
     <h2 id="lab-title">实验</h2>
@@ -81,39 +98,6 @@
           <div class="lab-visual v-context" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
           <h3 class="entry-title">健忘的窗口</h3>
           <p>把窗口缩小，看最早的话怎样掉出视野。</p>
-        </a>
-      </li>
-    </ul>
-  </section>
-
-  <section id="projects" class="wrap section" aria-labelledby="projects-title">
-    <h2 id="projects-title">项目</h2>
-    <ul class="lab-cards">
-      <li>
-        <a href="https://github.com/hanchuanguo-beep/file-match-report" target="_blank" rel="noopener noreferrer">
-          <div class="lab-visual v-cli" aria-hidden="true"><b>$ file-match-report ~/照片</b><span>3 组重复 · 可省 1.2 GB</span><span><i>a.jpg = 备份/a.jpg</i></span></div>
-          <h3 class="entry-title proj-name">file-match-report</h3>
-          <small class="proj-zh">重复文件报告</small>
-          <p>按大小分组、再比对内容，找出真正重复的文件。</p>
-          <small class="proj-meta">Python · 命令行 · <span>查看源码 ↗</span></small>
-        </a>
-      </li>
-      <li>
-        <a href="https://github.com/hanchuanguo-beep/worktree-status" target="_blank" rel="noopener noreferrer">
-          <div class="lab-visual v-cli" aria-hidden="true"><b>$ worktree-status</b><span>main ··· 干净</span><span><i>post/demo ··· 2 处改动</i></span></div>
-          <h3 class="entry-title proj-name">worktree-status</h3>
-          <small class="proj-zh">工作树一览</small>
-          <p>一眼看清本机每个 Git 工作树在哪个分支、有没有没提交的改动。</p>
-          <small class="proj-meta">Python · 命令行 · <span>查看源码 ↗</span></small>
-        </a>
-      </li>
-      <li>
-        <a href="https://github.com/hanchuanguo-beep/link-sorter" target="_blank" rel="noopener noreferrer">
-          <div class="lab-visual v-cli" aria-hidden="true"><b>$ link-sorter notes.txt</b><span>example.com · 4 条</span><span><i>- [ ] 稍后阅读…</i></span></div>
-          <h3 class="entry-title proj-name">link-sorter</h3>
-          <small class="proj-zh">链接整理</small>
-          <p>把一堆网址按网站分好类，合并重复，生成一份阅读待办。</p>
-          <small class="proj-meta">Python · 命令行 · <span>查看源码 ↗</span></small>
         </a>
       </li>
     </ul>
