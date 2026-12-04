@@ -225,16 +225,43 @@
     stage.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
     stage.addEventListener('dragstart', e => e.preventDefault());
   }
+  let flipping = false;
   function flipTo(n) {
-    if (n === page || n < 0 || n >= pages) return;
-    const run = () => {
+    if (flipping || n === page || n < 0 || n >= pages) return;
+    const dir = n > page ? 1 : -1;
+    if (reduced.matches || !drumEl) {
+      showPage(n); cards.forEach(c => c.classList.add('in'));
+      if (drumOn) { target = angle = vel = 0; paint(); } else stackUpdate();
+      return;
+    }
+    if (!drumOn) {
+      // 手机：卡片整体滑出再滑入
+      flipping = true;
+      drumEl.style.transition = 'opacity .16s, transform .16s';
+      drumEl.style.opacity = '0'; drumEl.style.transform = 'translateX(' + (-dir * 24) + 'px)';
+      setTimeout(() => {
+        showPage(n); cards.forEach(c => c.classList.add('in'));
+        drumEl.style.transition = 'none'; drumEl.style.transform = 'translateX(' + (dir * 24) + 'px)';
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          drumEl.style.transition = 'opacity .22s, transform .22s';
+          drumEl.style.opacity = ''; drumEl.style.transform = '';
+          flipping = false;
+        }));
+      }, 160);
+      return;
+    }
+    // 桌面：滚筒顺着方向继续转走，新的一组从另一侧转进来
+    flipping = true;
+    target = dir > 0 ? (cards.length - 1) * STEP + STEP * 1.6 : -STEP * 1.6;
+    go();
+    setTimeout(() => {
       showPage(n);
-      cards.forEach(c => c.classList.add('in'));
-      if (drumOn) { target = 0; angle = 0; vel = 0; paint(); } else stackUpdate();
-    };
-    if (reduced.matches || !drumEl) { run(); return; }
-    drumEl.classList.add('flip');
-    setTimeout(() => { run(); drumEl.classList.remove('flip'); }, 250);
+      angle = dir > 0 ? -STEP * 1.6 : (cards.length - 1) * STEP + STEP * 1.6;
+      vel = 0;
+      target = dir > 0 ? 0 : (cards.length - 1) * STEP;
+      paint(); go();
+      flipping = false;
+    }, 200);
   }
   if (pager) {
     pager.querySelector('.pg-prev').addEventListener('click', () => flipTo(page - 1));
