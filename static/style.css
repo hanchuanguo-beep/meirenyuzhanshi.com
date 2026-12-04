@@ -595,3 +595,13 @@ input[type="range"] { flex: 1; accent-color: var(--accent); }
 .tools span { color: var(--stem); }
 .tools a:hover { color: var(--accent); }
 @media (max-width: 820px) { .case-grid { grid-template-columns: 1fr; } }
+
+/* 项目卡片：首页只放摘要，点进详情页 */
+.case-card { display: block; max-width: 560px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper-2); padding: 22px 24px; transition: border-color .2s, transform .2s; }
+.case-card:hover { border-color: var(--stem); transform: translateY(-2px); }
+.case-card p { margin: 6px 0 0; color: var(--muted); font-size: .95rem; }
+.case-tag { font: 600 .72rem/1.5 var(--mono); letter-spacing: .13em; color: var(--stem); }
+.case-card .entry-title { margin: 6px 0 0; }
+.case-more { display: inline-block; margin-top: 12px; color: var(--accent); font-size: .9rem; }
+.case-detail { margin-top: 28px; }
+.case-detail .case-grid { margin-top: 0; }
