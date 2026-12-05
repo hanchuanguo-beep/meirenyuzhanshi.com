@@ -13,9 +13,9 @@
 <title>郭晗川 · AI 产品经理</title>
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="fonts/serif-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261204m">
+<link rel="stylesheet" href="style.css?v=20261205a">
 <script defer src="garden.js"></script>
-<script defer src="motion.js?v=20261204m"></script>
+<script defer src="motion.js?v=20261205a"></script>
 </head>
 <body class="home">
 <div class="reading-progress" aria-hidden="true"></div>
@@ -23,7 +23,7 @@
 <header class="wrap top">
   <a class="brand" href="#top">郭晗川</a>
   <nav aria-label="主导航">
-    <a href="#articles">文章</a><a href="#projects">项目</a><a href="#lab">实验</a><a href="#about">关于</a>
+    <a href="#projects">项目</a><a href="#articles">文章</a><a href="#lab">实验</a><a href="#about">关于</a>
   </nav>
 </header>
 <main id="top">
@@ -40,6 +40,40 @@
     <symbol id="stage-3" viewBox="0 0 20 20"><path d="M10 19V8M10 15c-3.2 0-5-1.6-5.3-4.2 2.8 0 4.8 1.5 5.3 4.2M10 12.5c3 0 4.8-1.5 5.1-4-2.7 0-4.6 1.4-5.1 4"/><circle cx="10" cy="5" r="1.6"/><path d="M10 3.4C9 1.6 11 1.6 10 3.4M11.6 5c1.8-1 1.8 1 0 0M10 6.6c1 1.8-1 1.8 0 0M8.4 5C6.6 6 6.6 4 8.4 5"/></symbol>
   </svg>
 
+  <section id="projects" class="wrap section" aria-labelledby="projects-title">
+    <h2 id="projects-title">项目</h2>
+    <a class="case-card case-wide" href="projects/xhs-sop.html">
+      <div class="case-visual"><svg class="flow" viewBox="0 0 320 140" role="img" aria-label="流程图：AI 负责热点、打分、文案配图、发布、复盘；人负责选题、确认、授权">
+<path class="wire" d="M78 41h12M154 41h12M230 41h12M276 56v40M242 111h-12M166 111h-12M90 111h-12"/>
+<g class="ai"><rect x="14" y="26" width="64" height="30" rx="15"/><text x="46" y="45.5" text-anchor="middle">热点</text></g><g class="ai"><rect x="90" y="26" width="64" height="30" rx="15"/><text x="122" y="45.5" text-anchor="middle">打分</text></g><g class="me"><rect x="166" y="26" width="64" height="30" rx="15"/><text x="198" y="45.5" text-anchor="middle">选题</text></g><g class="ai"><rect x="242" y="26" width="64" height="30" rx="15"/><text x="274" y="45.5" text-anchor="middle">文案·配图</text></g><g class="me"><rect x="242" y="96" width="64" height="30" rx="15"/><text x="274" y="115.5" text-anchor="middle">确认</text></g><g class="me"><rect x="166" y="96" width="64" height="30" rx="15"/><text x="198" y="115.5" text-anchor="middle">授权</text></g><g class="ai"><rect x="90" y="96" width="64" height="30" rx="15"/><text x="122" y="115.5" text-anchor="middle">发布</text></g><g class="ai"><rect x="14" y="96" width="64" height="30" rx="15"/><text x="46" y="115.5" text-anchor="middle">复盘</text></g>
+<g class="legend"><circle cx="18" cy="10" r="4" class="ai-dot"/><text x="27" y="13">AI 做</text><circle cx="72" cy="10" r="4" class="me-dot"/><text x="81" y="13">我拍板</text></g>
+</svg></div>
+      <div class="case-text">
+        <span class="case-tag">案例</span>
+        <h3 class="entry-title">小红书热点笔记 SOP</h3>
+        <p>人和 AI 协作的小红书流程：AI 找热点、写文案、做图、发布和复盘，人只在四个关卡拍板。</p>
+        <span class="case-more">看详情 →</span>
+      </div>
+    </a>
+    <div class="tools">
+      <h3 class="tools-title">小工具 <small>/ toolkit</small></h3>
+      <ul class="tool-cards">
+      <li><a href="https://github.com/hanchuanguo-beep/file-match-report" target="_blank" rel="noopener noreferrer">
+        <div class="term-shot" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><b>$ file-match-report ~/照片</b><span>扫描 2,418 个文件</span><span><i>3 组重复 · 可腾出 1.2 GB</i></span><span>  IMG_0412.jpg ×3</span></div>
+        <code>file-match-report</code><strong>同源 · 重复文件鉴定</strong><p>先比大小，再验 SHA-256 指纹，找出逐字节一模一样的文件。</p><em>源码 ↗</em>
+      </a></li>
+      <li><a href="https://github.com/hanchuanguo-beep/worktree-status" target="_blank" rel="noopener noreferrer">
+        <div class="term-shot" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><b>$ worktree-status</b><span>site      main  <i>✓ 干净</i></span><span>site-post demo  <i>● 2 处改动</i></span><span>site-fix  nav   <i>✓ 干净</i></span></div>
+        <code>worktree-status</code><strong>分身簿 · 工作树总览</strong><p>一条命令看清本机所有 Git 工作树：在哪、什么分支、有没有没提交的改动。</p><em>源码 ↗</em>
+      </a></li>
+      <li><a href="https://github.com/hanchuanguo-beep/link-sorter" target="_blank" rel="noopener noreferrer">
+        <div class="term-shot" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><b>$ link-sorter notes.txt</b><span>github.com     5 条</span><span>example.com    3 条</span><span><i>- [ ] 稍后阅读 ×8</i></span></div>
+        <code>link-sorter</code><strong>拾遗 · 链接分拣</strong><p>把散落的链接按站点归档、去重，生成一份 Markdown 阅读清单。</p><em>源码 ↗</em>
+      </a></li>
+      </ul>
+    </div>
+  </section>
+
   <section id="articles" class="section stack-section" aria-labelledby="articles-title">
     <div class="stack-inner wrap">
       <div class="stack-side">
@@ -52,24 +86,6 @@
       <div class="drum-stage"><ul class="stack">
 {{CARDS}}
       </ul></div>
-    </div>
-  </section>
-
-  <section id="projects" class="wrap section" aria-labelledby="projects-title">
-    <h2 id="projects-title">项目</h2>
-    <a class="case-card" href="projects/xhs-sop.html">
-      <span class="case-tag">案例</span>
-      <h3 class="entry-title">小红书热点笔记 SOP</h3>
-      <p>人和 AI 协作的小红书流程：AI 找热点、写文案、做图、发布和复盘，人只在四个关卡拍板。</p>
-      <span class="case-more">看详情 →</span>
-    </a>
-    <div class="tools">
-      <h3 class="tools-title">小工具 <small>/ toolkit</small></h3>
-      <ul>
-      <li><a href="https://github.com/hanchuanguo-beep/file-match-report" target="_blank" rel="noopener noreferrer"><code>file-match-report</code><b>同源 · 重复文件鉴定</b><span>先比大小，再验 SHA-256 指纹，找出逐字节一模一样的文件。</span><i>源码 ↗</i></a></li>
-      <li><a href="https://github.com/hanchuanguo-beep/worktree-status" target="_blank" rel="noopener noreferrer"><code>worktree-status</code><b>分身簿 · 工作树总览</b><span>一条命令看清本机所有 Git 工作树：在哪、什么分支、有没有没提交的改动。</span><i>源码 ↗</i></a></li>
-      <li><a href="https://github.com/hanchuanguo-beep/link-sorter" target="_blank" rel="noopener noreferrer"><code>link-sorter</code><b>拾遗 · 链接分拣</b><span>把散落的链接按站点归档、去重，生成一份 Markdown 阅读清单。</span><i>源码 ↗</i></a></li>
-      </ul>
     </div>
   </section>
 
