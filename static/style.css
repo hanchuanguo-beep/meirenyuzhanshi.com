@@ -683,3 +683,13 @@ input[type="range"] { flex: 1; accent-color: var(--accent); }
 .tool-cards em { display: inline-block; margin-top: 10px; font: normal .8rem var(--mono); color: var(--accent); }
 @media (max-width: 820px) { .case-wide { grid-template-columns: 1fr; } .tools ul.tool-cards { grid-template-columns: 1fr; } }
 .tools .term-shot span { font-size: inherit; color: #bdb7a8; }
+
+/* ---------- 项目：多个案例网格 ---------- */
+.case-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.case-tile { max-width: none; display: flex; flex-direction: column; padding: 16px 16px 20px; }
+.case-tile .case-visual { margin-bottom: 16px; }
+.case-tile .case-tag { margin-top: auto; }
+.case-tile > p { margin: 6px 0 0; }
+.case-metric { margin: 10px 0 0; font: 600 .82rem/1.5 var(--mono); color: var(--accent); letter-spacing: .02em; }
+.long-read .case-metric { font-size: .9rem; }
+@media (max-width: 820px) { .case-tiles { grid-template-columns: 1fr; } }

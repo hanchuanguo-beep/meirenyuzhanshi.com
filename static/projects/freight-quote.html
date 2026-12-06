@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="给中小货代业务员用的报价 Agent：识别询价、查运价、算报价，复杂询价由 Agent 起草追问，对外消息人工确认后再发。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="货代智能报价 Agent · 项目案例">
+  <meta property="og:description" content="给中小货代业务员用的报价 Agent：识别询价、查运价、算报价，复杂询价由 Agent 起草追问，对外消息人工确认后再发。">
+  <meta property="og:url" content="https://meirenyuzhanshi.com/projects/freight-quote.html">
+  <title>货代智能报价 Agent · 郭晗川</title>
+  <link rel="stylesheet" href="../style.css?v=20261206a">
+</head>
+<body>
+  <header class="wrap top"><a class="brand" href="../index.html#projects">← 返回项目</a></header>
+  <main class="wrap">
+    <article class="article-page long-read">
+      <p class="label">项目案例 · 物流 · 2026 · 产品负责人</p>
+      <h1>货代智能报价 Agent</h1>
+      <p>给中小货代业务员用的报价 Agent：识别询价、查运价、算报价，复杂询价由 Agent 起草追问，对外消息人工确认后再发。</p>
+      <p class="case-metric">报价 15 分钟 → 3 分钟 · 试用转化 12.5% → 57%</p>
+      <div class="case-visual" style="margin:28px 0 0"><svg class="flow" viewBox="0 0 242 140" role="img" aria-label="货代智能报价 Agent流程图">
+<path class="wire" d="M78 41h12M154 41h12M198 56v40M154 111h12M78 111h12"/>
+<g class="ai"><rect x="14" y="26" width="64" height="30" rx="15"/><text x="46" y="45.5" text-anchor="middle">询价单</text></g><g class="ai"><rect x="90" y="26" width="64" height="30" rx="15"/><text x="122" y="45.5" text-anchor="middle">OCR识别</text></g><g class="ai"><rect x="166" y="26" width="64" height="30" rx="15"/><text x="198" y="45.5" text-anchor="middle">模型提取</text></g><g class="ai"><rect x="166" y="96" width="64" height="30" rx="15"/><text x="198" y="115.5" text-anchor="middle">程序算价</text></g><g class="me"><rect x="90" y="96" width="64" height="30" rx="15"/><text x="122" y="115.5" text-anchor="middle">人工确认</text></g><g class="ai"><rect x="14" y="96" width="64" height="30" rx="15"/><text x="46" y="115.5" text-anchor="middle">发出报价</text></g>
+<g class="legend"><circle cx="18" cy="10" r="4" class="ai-dot"/><text x="27" y="13">AI / 程序</text><circle cx="86" cy="10" r="4" class="me-dot"/><text x="95" y="13">人工确认</text></g>
+</svg></div>
+      <div class="case case-detail">
+      <dl class="case-grid">
+        <div><dt>问题</dt><dd>中小货代业务员靠手工查运价、算报价，一单约 15 分钟，还容易算错；算错就得改价，丢客户。</dd></div>
+        <div><dt>判断</dt><dd>价格不能让大模型「算」，必须可追溯。大模型只负责读懂询价、提取字段，价格交给程序按报价公式计算，每项费用都能查到来源。</dd></div>
+        <div><dt>做法</dt><dd>设计「OCR 识别—大模型提取—程序算价」链路；复杂询价交给 Agent 查客户历史和运价、起草追问，对外消息经人工确认后才发出。以字段准确率、漏拦截率和调用轨迹作为发布标准，建立错误归因驱动迭代。</dd></div>
+        <div><dt>结果</dt><dd>单次报价约 15 分钟缩到约 3 分钟，算错导致的改价率从约 12% 降到约 4%。解析模板跨客户复用，新客户接入从约 1 周缩到 1–2 天。</dd></div>
+        <div><dt>商业化</dt><dd>定年订阅 + 30 天试用；以「客户回本需要多少询价量」作为销售筛选标准。引入后试用转化从 8 家转 1 家提升到 7 家转 4 家，累计 5 家客户年订阅。</dd></div>
+      </dl>
+      <p class="case-lesson">能用程序算的，就别让模型猜。</p>
+      </div>
+    </article>
+  </main>
+<footer class="wrap foot"><a href="mailto:hikinll@163.com">hikinll@163.com</a><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">湘ICP备2026055700号</a></footer>
+</body>
+</html>
