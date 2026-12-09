@@ -712,3 +712,25 @@ input[type="range"] { flex: 1; accent-color: var(--accent); }
 .work-vers button.on { border-color: var(--accent); color: var(--accent); }
 @media (max-width: 860px) { .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .work-grid { grid-template-columns: 1fr; } }
+
+.work-open { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; padding: 0; margin-bottom: 6px; border: 0; border-radius: 6px; overflow: hidden; background: var(--ink); cursor: pointer; }
+.work-open img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s cubic-bezier(.22,1,.36,1); }
+.work-open span { position: absolute; right: 12px; bottom: 12px; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #ffffffa0; border-radius: 50%; background: #0004; color: #fff; font: 20px/1 Arial, sans-serif; }
+.work-open:hover img { transform: scale(1.04); }
+/* 作品播放弹窗（与原作品站一致） */
+.workDialog { --orange: #ff630f; --pp: "PP Neue Montreal", Arial, "PingFang SC", sans-serif; color: #fff; background: #0d0d0d; border: 1px solid #444; padding: 0; width: min(1100px, calc(100vw - 32px), calc((100svh - 180px) * var(--media-ratio, 1.7777778))); max-height: calc(100svh - 32px); overflow: hidden; box-sizing: border-box; overscroll-behavior: contain; }
+.workDialog[open] { display: flex; flex-direction: column; }
+.workDialog::backdrop { background: #000b; backdrop-filter: blur(8px); }
+.workDialog .dialogTop { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 17px 22px; border-bottom: 1px solid #333; flex: 0 0 auto; }
+.workDialog .dialogHeading { min-width: 0; }
+.workDialog .dialogHeading > span { font: 10px/1.4 var(--pp); letter-spacing: .06em; color: #999; }
+.workDialog .dialogHeading h2 { font: 400 22px/1.3 var(--pp); letter-spacing: -.025em; margin: 5px 0 0; color: #fff; overflow-wrap: anywhere; }
+.workDialog .dialogTop button { flex: 0 0 auto; padding: 8px 0; background: none; border: 0; color: #fff; font: 14px/1 var(--pp); white-space: nowrap; cursor: pointer; }
+.workDialog .dialogMedia { position: relative; flex: 0 1 auto; min-height: 0; width: 100%; max-height: calc(100svh - 180px); aspect-ratio: var(--media-ratio, 1.7777778); background: #000; overflow: hidden; }
+.workDialog .dialogVideo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.workDialog .dialogVersions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 12px 18px; border-top: 1px solid #333; }
+.workDialog .dialogVersions[hidden] { display: none; }
+.workDialog .dialogVersion { color: #bbb; background: transparent; border: 1px solid #444; padding: 9px 14px; border-radius: 24px; font: 12px/1.5 var(--pp); white-space: nowrap; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.workDialog .dialogVersion[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: #000; }
+@media (max-width: 560px) { .workDialog .dialogTop { padding: 14px 16px; gap: 16px; } .workDialog .dialogHeading h2 { font-size: 18px; } .workDialog .dialogVersion { font-size: 11px; padding: 8px 11px; } }
+@media (prefers-reduced-motion: reduce) { .workDialog::backdrop { backdrop-filter: none; } .work-open img { transition: none; } }
