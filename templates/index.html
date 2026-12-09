@@ -13,9 +13,9 @@
 <title>郭晗川 · AI 产品经理</title>
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="fonts/serif-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261206a">
+<link rel="stylesheet" href="style.css?v=20261208a">
 <script defer src="garden.js"></script>
-<script defer src="motion.js?v=20261206a"></script>
+<script defer src="motion.js?v=20261208a"></script>
 </head>
 <body class="home">
 <div class="reading-progress" aria-hidden="true"></div>
@@ -90,6 +90,21 @@
         <p>人和 AI 协作的小红书流程：AI 找热点、写文案、做图、发布和复盘，人只在关键处拍板。</p>
         <span class="case-more">看详情 →</span>
       </a>
+    </div>
+    <div class="works">
+      <h3 class="tools-title">精选作品 <small>/ selected work · AIGC 视频</small></h3>
+      <div class="work-filter" role="group" aria-label="作品分类"><button type="button" class="on" data-f="all">全部 <i>09</i></button><button type="button" data-f="tvc">TVC <i>03</i></button><button type="button" data-f="ugc">UGC <i>03</i></button><button type="button" data-f="product">产品展示 <i>03</i></button></div>
+      <ul class="work-grid">
+        <li class="work" data-group="tvc"><video controls playsinline preload="none" poster="works/foundation-tvc.jpg" src="works/foundation-tvc.mp4"></video><span class="case-tag">01 · TVC / 美妆广告</span><b>Second Skin 粉底 TVC</b><small>00:15 · 16:9</small></li>
+        <li class="work" data-group="ugc"><video controls playsinline preload="none" poster="works/leggings-ugc.jpg" src="works/leggings-ugc.mp4"></video><span class="case-tag">02 · UGC / 服装试穿</span><b>VVenn 瑜伽裤 UGC</b><small>00:15 · 9:16</small></li>
+        <li class="work" data-group="ugc"><video controls playsinline preload="none" poster="works/car-bottle-ugc.jpg" src="works/car-bottle-ugc.mp4"></video><span class="case-tag">03 · UGC / 产品口播</span><b>车载水杯 · UGC 口播</b><small>00:10 · 4:3</small></li>
+        <li class="work" data-group="ugc"><video controls playsinline preload="none" poster="works/makeup-test-ugc.jpg" src="works/makeup-test-ugc.mp4"></video><span class="case-tag">04 · UGC / 美妆测评</span><b>试妆测评 · UGC</b><small>00:10 · 4:3</small></li>
+        <li class="work" data-group="product"><video controls playsinline preload="none" poster="works/volterra-short.jpg" src="works/volterra-short.mp4"></video><span class="case-tag">05 · 产品广告 / 创意短版</span><b>VOLTERRA 运动相机</b><small>00:32 · 16:9</small><span class="work-vers"><button type="button" class="on" data-src="works/volterra-short.mp4" data-poster="works/volterra-short.jpg">创意短版 00:32</button><button type="button" data-src="works/volterra-story.mp4" data-poster="works/volterra-story.jpg">叙事版 01:19</button></span></li>
+        <li class="work" data-group="tvc"><video controls playsinline preload="none" poster="works/snow-goggles.jpg" src="works/snow-goggles.mp4"></video><span class="case-tag">06 · 雪镜广告 / 户外运动</span><b>雪镜 · 山野视界</b><small>00:32 · 16:9</small></li>
+        <li class="work" data-group="product"><video controls playsinline preload="none" poster="works/clean-effortless.jpg" src="works/clean-effortless.mp4"></video><span class="case-tag">07 · 产品广告 / 清洁家电</span><b>CLEAN 清洁家电</b><small>00:15 · 16:9</small></li>
+        <li class="work" data-group="tvc"><video controls playsinline preload="none" poster="works/velora-jacket.jpg" src="works/velora-jacket.mp4"></video><span class="case-tag">08 · 服装品牌 / 时装广告</span><b>VELORA 黑色夹克</b><small>00:31 · 16:9</small></li>
+        <li class="work" data-group="product"><video controls playsinline preload="none" poster="works/jewelry-display.jpg" src="works/jewelry-display.mp4"></video><span class="case-tag">09 · 产品展示 / 珠宝</span><b>珠宝展示 · Jewelry</b><small>00:15 · 16:9</small></li>
+      </ul>
     </div>
     <div class="tools">
       <h3 class="tools-title">开源作品 <small>/ open source</small></h3>
@@ -181,5 +196,11 @@
   <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">湘ICP备2026055700号</a>
   <a href="#top">返回顶部 ↑</a>
 </footer>
+<script>
+(()=>{const r=document.querySelector('.works');if(!r)return;
+r.querySelectorAll('.work-filter button').forEach(b=>b.onclick=()=>{r.querySelectorAll('.work-filter button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;r.querySelectorAll('.work').forEach(w=>w.hidden=f!=='all'&&w.dataset.group!==f)});
+r.querySelectorAll('.work-vers button').forEach(b=>b.onclick=()=>{const w=b.closest('.work'),v=w.querySelector('video');w.querySelectorAll('.work-vers button').forEach(x=>x.classList.toggle('on',x===b));v.poster=b.dataset.poster;v.src=b.dataset.src;v.play()});
+r.addEventListener('play',e=>r.querySelectorAll('video').forEach(v=>v!==e.target&&v.pause()),true)})();
+</script>
 </body>
 </html>
