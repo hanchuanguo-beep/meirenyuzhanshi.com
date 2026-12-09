@@ -734,3 +734,14 @@ input[type="range"] { flex: 1; accent-color: var(--accent); }
 .workDialog .dialogVersion[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: #000; }
 @media (max-width: 560px) { .workDialog .dialogTop { padding: 14px 16px; gap: 16px; } .workDialog .dialogHeading h2 { font-size: 18px; } .workDialog .dialogVersion { font-size: 11px; padding: 8px 11px; } }
 @media (prefers-reduced-motion: reduce) { .workDialog::backdrop { backdrop-filter: none; } .work-open img { transition: none; } }
+
+/* 精选作品放在项目最前，缩小 */
+.works { margin: 0 0 40px; }
+.work-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px 12px; }
+.work b { font-size: .84rem; line-height: 1.4; }
+.work .case-tag { font-size: .62rem; }
+.work small { font-size: .68rem; }
+.work-open { border-radius: 4px; }
+.work-open span { width: 26px; height: 26px; right: 8px; bottom: 8px; font-size: 15px; }
+@media (max-width: 860px) { .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
