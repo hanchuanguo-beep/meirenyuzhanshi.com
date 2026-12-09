@@ -745,3 +745,27 @@ input[type="range"] { flex: 1; accent-color: var(--accent); }
 .work-open span { width: 26px; height: 26px; right: 8px; bottom: 8px; font-size: 15px; }
 @media (max-width: 860px) { .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 2026-12-09 精选作品排版（参考作品库式布局，沿用本站配色） */
+.works { margin: 8px 0 56px; }
+.works-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; padding-bottom: 14px; margin-bottom: 22px; border-bottom: 1px solid var(--line); }
+.works-head .tools-title { margin: 0; font-size: 1.15rem; }
+.works-head .work-filter { margin: 0; }
+.work-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 18px; grid-auto-flow: dense; }
+.work:first-child { grid-column: span 2; grid-row: span 2; }
+.work:first-child .work-open { aspect-ratio: auto; flex: 1; min-height: 0; }
+.work:first-child b { font-size: 1.05rem; }
+.work { gap: 5px; }
+.work-open { border-radius: 3px; margin-bottom: 8px; }
+.work-open img { opacity: .94; transition: transform .45s cubic-bezier(.22,1,.36,1), opacity .3s; }
+.work-open:hover img { opacity: 1; }
+.work-open[data-ratio="0.5625"] img { object-fit: contain; }
+.work-open::before { content: attr(data-index); position: absolute; left: 10px; top: 9px; z-index: 1; font: .68rem var(--mono); color: #fff; letter-spacing: .06em; text-shadow: 0 1px 4px #0008; }
+.work-open span { opacity: 0; transform: translateY(4px); transition: .25s; }
+.work-open:hover span, .work-open:focus-visible span { opacity: 1; transform: none; }
+.work .case-tag { color: var(--muted); }
+.work b { font-weight: 600; }
+.work:hover b { color: var(--accent); }
+@media (max-width: 860px) { .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; } .work:first-child { grid-row: auto; } .work:first-child .work-open { aspect-ratio: 16 / 9; } }
+@media (hover: none) { .work-open span { opacity: 1; transform: none; } }
